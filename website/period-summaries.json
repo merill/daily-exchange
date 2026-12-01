@@ -251,6 +251,34 @@
         "outputTokens": 799,
         "costUsd": 0.001184
       }
+    },
+    "2026-12-01": {
+      "headline": "Guidance sets a two-hour window for large dynamic distribution group calculations",
+      "overview": "The period brought two focused Microsoft Learn updates. Dynamic distribution group guidance now covers calculation delays for groups at or above 5,000 members, while Mobile Device Mailbox Policies documentation identifies certain legacy Android device-administrator policies as deprecated or restricted and revises related PowerShell examples.",
+      "adminImpact": "Allow up to two hours for newly created DDGs with more than 5,000 members, or DDGs with 5,000 or more members undergoing recalculation, to become fully ready or reflect changed rules; existing membership remains active during recalculation. Administrators using mobile-device policy scripts should review the revised Bluetooth, email-age, and password-related examples before reusing them.",
+      "keyChanges": [
+        {
+          "title": "Dynamic distribution groups",
+          "detail": "The guidance now says membership calculation can take up to two hours for newly created DDGs with more than 5,000 members and for recalculations of DDGs with 5,000 or more members. Existing membership remains active while recalculation occurs.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
+        },
+        {
+          "title": "Mobile Device Mailbox Policies",
+          "detail": "The article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples involving Bluetooth, email-age, and password-related parameters.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:50:08.630Z",
+      "usage": {
+        "inputTokens": 1158,
+        "outputTokens": 839,
+        "costUsd": 0.001238
+      }
     }
   },
   "weeks": {
@@ -413,6 +441,34 @@
         "outputTokens": 3408,
         "costUsd": 0.004355
       }
+    },
+    "2026-11-30": {
+      "headline": "Large dynamic distribution groups may take two hours to recalculate",
+      "overview": "Updated Microsoft guidance clarifies a two-hour membership-calculation window for large dynamic distribution groups (DDGs) and flags restrictions or deprecation affecting certain legacy Android device-administrator policies. The period contains two targeted documentation updates rather than announced service rollouts.",
+      "adminImpact": "Allow up to two hours for newly created DDGs with more than 5,000 members, or for recalculations of DDGs with 5,000 or more members; existing membership remains active during recalculation. Review the revised mobile-policy PowerShell examples before incorporating them into scripts or procedures.",
+      "keyChanges": [
+        {
+          "title": "Large DDGs can require up to two hours for membership calculation",
+          "detail": "The updated guidance says newly created dynamic distribution groups with more than 5,000 members can take up to two hours to calculate membership. Recalculating a DDG with 5,000 or more members can take the same amount of time, while its existing membership remains active.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
+        },
+        {
+          "title": "Legacy Android device-administrator policies face revised restrictions",
+          "detail": "The Mobile Device Mailbox Policies article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples covering Bluetooth, email-age, and password-related parameters.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:50:08.630Z",
+      "usage": {
+        "inputTokens": 969,
+        "outputTokens": 689,
+        "costUsd": 0.001021
+      }
     }
   },
   "months": {
@@ -461,10 +517,38 @@
         "outputTokens": 3799,
         "costUsd": 0.005331
       }
+    },
+    "2026-12": {
+      "headline": "Guidance specifies a two-hour calculation window for large dynamic distribution groups",
+      "overview": "December contained two targeted Microsoft Learn updates rather than announced service rollouts. The most consequential guidance concerns dynamic distribution groups (DDGs): newly created groups with more than 5,000 members, and recalculations for groups with 5,000 or more members, can take up to two hours. A separate update revises the treatment and PowerShell examples for certain legacy Android device-administrator policies.",
+      "adminImpact": "Allow up to two hours for affected DDGs to become fully ready or reflect revised membership rules; existing membership remains active during recalculation. For mobile administration, review the revised Bluetooth, email-age, and password-related PowerShell examples, particularly where legacy Android device-administrator policies are used.",
+      "keyChanges": [
+        {
+          "title": "Large DDGs may require up to two hours for membership calculation",
+          "detail": "The updated guidance says calculation can take up to two hours for newly created dynamic distribution groups with more than 5,000 members and for recalculations of groups with 5,000 or more members. Existing membership remains active while recalculation is underway.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
+        },
+        {
+          "title": "Legacy Android device-administrator policy guidance and examples were revised",
+          "detail": "The Mobile Device Mailbox Policies article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples involving Bluetooth, email-age, and password-related parameters. Administrators should review the examples before reusing them in scripts or procedures.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-01T04:50:08.630Z",
+      "usage": {
+        "inputTokens": 1108,
+        "outputTokens": 719,
+        "costUsd": 0.001084
+      }
     }
   },
   "version": 3,
-  "generatedAt": "2026-11-25T23:12:08.860Z",
+  "generatedAt": "2026-12-01T04:50:08.630Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -523,18 +607,24 @@
       "outputTokens": 8006,
       "requests": 3,
       "costUsd": 0.01087
+    },
+    "2026-12-01": {
+      "inputTokens": 3235,
+      "outputTokens": 2247,
+      "requests": 3,
+      "costUsd": 0.003343
     }
   },
   "lastRun": {
-    "inputTokens": 6315,
-    "outputTokens": 8006,
+    "inputTokens": 3235,
+    "outputTokens": 2247,
     "requests": 3,
-    "costUsd": 0.01087
+    "costUsd": 0.003343
   },
   "totalUsage": {
-    "inputTokens": 51333,
-    "outputTokens": 52342,
-    "requests": 30,
-    "costUsd": 0.073077
+    "inputTokens": 54568,
+    "outputTokens": 54589,
+    "requests": 33,
+    "costUsd": 0.07642
   }
 }

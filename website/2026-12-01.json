@@ -1,0 +1,100 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "patch": "diff --git a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md\nindex cd3b00a..1d7cbfe 100644\n--- a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md\n+++ b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md\n@@ -16,8 +16,8 @@ ms.custom:\n - has-azure-ad-ps-ref\n description: In Microsoft 365 or Office 365, you can create mobile device mailbox policies to apply a common set of policies or security settings to a collection of users. A default mobile device mailbox policy is created in every Microsoft 365 or Office 365 organization.\n ms.topic: article\n-author: AshaIyengar21\n-ms.author: serdars\n+author: Srividyavaranasi\n+ms.author: srvar\n ms.assetid: fa618cd2-29d0-42b3-a7a0-0ecd1aee6c20\n ms.reviewer: \n ms.collection:\n@@ -27,7 +27,7 @@ audience: ITPro\n ms.service: exchange-online\n f1.keywords:\n - NOCSH\n-ms.date: 2024-06-21T00:00:00.0000000Z\n+ms.date: 2026-11-30T00:00:00.0000000Z\n locale: en-us\n document_id: 8953d102-718c-d28a-976a-5906000567c3\n document_version_independent_id: 0a13e776-9b35-7b46-5bb5-86b4ba8ddbe5\n@@ -79,7 +79,7 @@ Customers that need advanced control over the use of biometrics should consider\n \r\n Android 9.0 and earlier versions utilize Android's device admin functionality to manage device password settings defined in a mobile device mailbox policy.\r\n \r\n-With Android 10.0 and later, Android has removed device admin functionality. Instead, apps that require a screen lock query the device's (or the work profile's) screen lock complexity using the [getPasswordComplexity](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#getPasswordComplexity%28%29) API. Apps that require a stronger screen lock direct the user to the **system screen lock** settings, allowing the user to update the security settings to become compliant. At no time is the app aware of the user's password; the app is only aware of the password complexity level. Android supports the following four password complexity levels:\r\n+Starting with Android 10, certain legacy device-administrator policies, including password-management policies, are deprecated or restricted. Instead, apps that require a screen lock query the device's (or the work profile's) screen lock complexity using the [getPasswordComplexity](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#getPasswordComplexity%28%29) API. Apps that require a stronger screen lock direct the user to the **system screen lock** settings, allowing the user to update the security settings to become compliant. At no time is the app aware of the user's password; the app is only aware of the password complexity level. Android supports the following four password complexity levels:\r\n \r\n | Password complexity level | Password requirements |\r\n | --- | --- |\r\n@@ -188,7 +188,7 @@ You can create a new mobile device mailbox policy using the [New-MobileDeviceMai\n 1. In the Exchange Online PowerShell, run the following command:\r\n \r\n     ```powershell\r\n-    New-MobileDeviceMailboxPolicy -Name:\"Management\" -AllowBluetooth:$true -AllowBrowser:$true -AllowCamera:$true -AllowPOPIMAPEmail:$false -PasswordEnabled:$true -AlphanumericPasswordRequired:$true -PasswordRecoveryEnabled:$true -MaxEmailAgeFilter:10 -AllowWiFi:$true -AllowStorageCard:$true -AllowPOPIMAPEmail:$false\r\n+    New-MobileDeviceMailboxPolicy -Name:\"Management\" -AllowBluetooth:Allow -AllowBrowser:$true -AllowCamera:$true -AllowPOPIMAPEmail:$false -PasswordEnabled:$true -AlphanumericPasswordRequired:$true -PasswordRecoveryEnabled:$true -MaxEmailAgeFilter:TwoWeeks -AllowWiFi:$true -AllowStorageCard:$true\r\n     ```\r\n \r\n #### How do you know this worked?\r\n@@ -226,7 +226,7 @@ You can edit a mobile device mailbox policy using the [Set-MobileDeviceMailboxPo\n 1. In the Exchange Online PowerShell, run the following command:\r\n \r\n ```powershell\r\n-Set-MobileDeviceMailboxPolicy -Identity:Default -DevicePasswordEnabled:$true -AlphanumericDevicePasswordRequired:$true -PasswordRecoveryEnabled:$true -MaxEmailAgeFilter:ThreeDays -AllowWiFi:$false -AllowStorageCard:$true -AllowPOPIMAPEmail:$false -IsDefault:$true -AllowTextMessaging:$true -Confirm:$true\r\n+Set-MobileDeviceMailboxPolicy -Identity:Default -PasswordEnabled:$true -AlphanumericPasswordRequired:$true -PasswordRecoveryEnabled:$true -MaxEmailAgeFilter:ThreeDays -AllowWiFi:$false -AllowStorageCard:$true -AllowPOPIMAPEmail:$false -IsDefault:$true -AllowTextMessaging:$true -Confirm:$true\r\n ```\r\n \r\n #### How do you know this worked?\r\n",
+      "baseCommitSha": "7c74c17c85085a08a10ce54b3f78bdfb0ffa5a43",
+      "commitSha": "2a20df749a683bfc2f8d7f5b145ec3de5500dac5",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-11-30 16:18:42 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies",
+      "eventId": "exchange-docs:2a20df749a683bfc2f8d7f5b145ec3de5500dac5:modified:Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md",
+      "firstSeenAt": "2026-12-01T04:49:59.770Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Mobile device mailbox policy guidance and examples updated",
+        "summary": "The article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises its PowerShell examples, including Bluetooth, email-age, and password-related parameters.",
+        "adminImpact": "Review the updated examples before copying them into administrative scripts or procedures.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 5,
+      "changes": 12,
+      "patch": "diff --git a/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md b/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md\nindex 7ddf81a..9c1a06e 100644\n--- a/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md\n+++ b/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md\n@@ -14,12 +14,12 @@ feedback_product_url: ''\n ms.localizationpriority: medium\n description: Dynamic distribution groups are mail-enabled Active Directory group objects that are created to expedite the mass sending of email messages and other information within a Microsoft Exchange organization.\n ms.topic: how-to\n-author: SerdarSoysal\n+author: Srividyavaranasi\n+ms.author: srvar\n f1.keywords:\n - CSH\n ms.custom:\n - Microsoft.Exchange.Management.SnapIn.Esm.Recipients.CreateDynamicGroupWizardForm.CreateDynamicGroupInformationWizardPage\n-ms.author: serdars\n ms.assetid: 8ef85d0a-41df-4b5c-b8e7-ca8d09c048ca\n ms.reviewer: AkshayaPrakash-PM\n ms.collection:\n@@ -27,7 +27,7 @@ ms.collection:\n - M365-email-calendar\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2024-03-13T00:00:00.0000000Z\n+ms.date: 2026-11-30T00:00:00.0000000Z\n locale: en-us\n document_id: 9b191041-23ca-3e1e-8082-3559392a325e\n document_version_independent_id: 2ea0fa8f-ba58-9755-35c7-6ac13f717be8\n@@ -47,9 +47,11 @@ source_path: Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynami\n cmProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea\n - https://authoring-docs-microsoft.poolparty.biz/devrel/68cb9039-df60-49b0-8ef8-89ad96497f63\n+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/5cf46315-b33f-4e99-8224-a1592697eff9\n spProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df\n - https://authoring-docs-microsoft.poolparty.biz/devrel/725b6df3-93e8-472d-834e-e7e0d2953d35\n+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/715d24c3-3683-4219-82c5-1e3c813fb7fc\n platformId: 31f907ce-d426-904e-6f5f-104b070b35b5\n ---\n \n@@ -103,9 +105,9 @@ DDG membership is calculated at three points in a DDG's lifecycle: when it's cre\n \r\n ### Initial population and recalculation\r\n \r\n-When you create a DDG, a background process calculates the membership list within up to 2 hours. During this time, the DDG has no members and isn't ready for use.\r\n+When you create a DDG, a background process calculates the membership list. The calculation can take up to 2 hours to complete for DDGs with more than 5,000 members. During this time, the DDG has no members and isn't ready for use.\r\n \r\n-When you modify the membership rules of an existing DDG, a background process recalculates the membership list within up to 2 hours. During recalculation, the DDG continues to use the previous membership list.\r\n+When you modify the membership rules of an existing DDG, a background process recalculates the membership list. The recalculation can take up to 2 hours (for DDGs with 5,000 or more members) to complete. During recalculation, the DDG continues to use the previous membership list.\r\n \r\n Important\r\n \r\n",
+      "baseCommitSha": "7c74c17c85085a08a10ce54b3f78bdfb0ffa5a43",
+      "commitSha": "2a20df749a683bfc2f8d7f5b145ec3de5500dac5",
+      "commitMessage": "Mirror Learn: 2 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-11-30 16:18:42 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "eventId": "exchange-docs:2a20df749a683bfc2f8d7f5b145ec3de5500dac5:modified:Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md",
+      "firstSeenAt": "2026-12-01T04:49:59.780Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "DDG membership calculation timing is now size-specific",
+        "summary": "The documentation now states that membership calculation can take up to two hours for newly created DDGs with more than 5,000 members and for recalculations of DDGs with 5,000 or more members. Existing membership remains active during recalculation.",
+        "adminImpact": "Administrators should allow up to two hours for affected DDGs to become fully ready or reflect updated membership rules.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 2,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 2 updated, and 0 removed Exchange Online documentation files across 2 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Clients and mobile",
+        "summary": "The article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises its PowerShell examples, including Bluetooth, email-age, and password-related parameters.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/mobile-device-mailbox-policies.md"
+        ]
+      },
+      {
+        "category": "Feature update",
+        "title": "Recipients and address books",
+        "summary": "The documentation now states that membership calculation can take up to two hours for newly created DDGs with more than 5,000 members and for recalculations of DDGs with 5,000 or more members. Existing membership remains active during recalculation.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Clients and mobile",
+        "detail": "The article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises its PowerShell examples, including Bluetooth, email-age, and password-related parameters."
+      },
+      {
+        "category": "Feature update",
+        "headline": "Recipients and address books",
+        "detail": "The documentation now states that membership calculation can take up to two hours for newly created DDGs with more than 5,000 members and for recalculations of DDGs with 5,000 or more members. Existing membership remains active during recalculation."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
