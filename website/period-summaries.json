@@ -279,6 +279,28 @@
         "outputTokens": 839,
         "costUsd": 0.001238
       }
+    },
+    "2026-12-02": {
+      "headline": "Inactive mailbox guidance now names Microsoft 365 retention policies alongside Litigation Hold",
+      "overview": "Security and compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing the earlier reference to In-Place Hold.",
+      "adminImpact": "Administrators reviewing or documenting inactive-mailbox procedures should use the updated terminology and methods. No required action or deadline is stated.",
+      "keyChanges": [
+        {
+          "title": "Inactive mailbox creation guidance changes",
+          "detail": "The guidance identifies Microsoft 365 retention policies and Litigation Hold as the applicable methods for creating inactive mailboxes; In-Place Hold is no longer referenced.",
+          "product": "Security and compliance",
+          "sourceId": "doc-2026-12-02-security-and-compliance-01"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-02T05:58:33.494Z",
+      "usage": {
+        "inputTokens": 1019,
+        "outputTokens": 526,
+        "costUsd": 0.000835
+      }
     }
   },
   "weeks": {
@@ -443,19 +465,25 @@
       }
     },
     "2026-11-30": {
-      "headline": "Large dynamic distribution groups may take two hours to recalculate",
-      "overview": "Updated Microsoft guidance clarifies a two-hour membership-calculation window for large dynamic distribution groups (DDGs) and flags restrictions or deprecation affecting certain legacy Android device-administrator policies. The period contains two targeted documentation updates rather than announced service rollouts.",
-      "adminImpact": "Allow up to two hours for newly created DDGs with more than 5,000 members, or for recalculations of DDGs with 5,000 or more members; existing membership remains active during recalculation. Review the revised mobile-policy PowerShell examples before incorporating them into scripts or procedures.",
+      "headline": "Dynamic distribution groups may take two hours to recalculate at 5,000-member threshold",
+      "overview": "Microsoft’s Exchange guidance now specifies a two-hour membership-calculation window for large or newly created dynamic distribution groups, updates inactive-mailbox guidance to reference Microsoft 365 retention policies, and marks certain legacy Android device-administrator policies as deprecated or restricted.",
+      "adminImpact": "Allow up to two hours for affected dynamic distribution groups to become fully ready or reflect changed membership rules. Update administrative procedures and scripts using the revised Mobile Device Mailbox Policy examples, and use the updated retention-policy or Litigation Hold guidance when reviewing inactive mailbox creation. No deadline or required action is stated for the inactive-mailbox guidance.",
       "keyChanges": [
         {
-          "title": "Large DDGs can require up to two hours for membership calculation",
-          "detail": "The updated guidance says newly created dynamic distribution groups with more than 5,000 members can take up to two hours to calculate membership. Recalculating a DDG with 5,000 or more members can take the same amount of time, while its existing membership remains active.",
+          "title": "Large dynamic distribution groups may need two hours to calculate membership",
+          "detail": "The guidance now says membership calculation can take up to two hours for newly created dynamic distribution groups with more than 5,000 members and for recalculations of groups with 5,000 or more members. Existing membership remains active during recalculation.",
           "product": "Recipients",
           "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
         },
         {
-          "title": "Legacy Android device-administrator policies face revised restrictions",
-          "detail": "The Mobile Device Mailbox Policies article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples covering Bluetooth, email-age, and password-related parameters.",
+          "title": "Inactive-mailbox guidance now names Microsoft 365 retention policies",
+          "detail": "The Security and Compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referred to In-Place Hold or Litigation Hold.",
+          "product": "Security and compliance",
+          "sourceId": "doc-2026-12-02-security-and-compliance-01"
+        },
+        {
+          "title": "Legacy Android device-administrator policies are marked deprecated or restricted",
+          "detail": "The Mobile Device Mailbox Policies guidance now identifies certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples for Bluetooth, email-age, and password-related parameters.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
         }
@@ -463,11 +491,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-01T04:50:08.630Z",
+      "generatedAt": "2026-12-02T05:58:33.494Z",
       "usage": {
-        "inputTokens": 969,
-        "outputTokens": 689,
-        "costUsd": 0.001021
+        "inputTokens": 1097,
+        "outputTokens": 834,
+        "costUsd": 0.00122
       }
     }
   },
@@ -519,36 +547,42 @@
       }
     },
     "2026-12": {
-      "headline": "Guidance specifies a two-hour calculation window for large dynamic distribution groups",
-      "overview": "December contained two targeted Microsoft Learn updates rather than announced service rollouts. The most consequential guidance concerns dynamic distribution groups (DDGs): newly created groups with more than 5,000 members, and recalculations for groups with 5,000 or more members, can take up to two hours. A separate update revises the treatment and PowerShell examples for certain legacy Android device-administrator policies.",
-      "adminImpact": "Allow up to two hours for affected DDGs to become fully ready or reflect revised membership rules; existing membership remains active during recalculation. For mobile administration, review the revised Bluetooth, email-age, and password-related PowerShell examples, particularly where legacy Android device-administrator policies are used.",
+      "headline": "Large dynamic distribution groups now carry a two-hour membership-calculation window",
+      "overview": "December’s three Exchange documentation updates clarify timing for large dynamic distribution groups, revise legacy Android mobile-policy guidance, and update the documented methods for creating inactive mailboxes.",
+      "adminImpact": "Allow up to two hours for newly created or recalculating large dynamic distribution groups to become fully ready or reflect changed membership. Review revised Mobile Device Mailbox Policy PowerShell examples before using them, and apply the updated retention-policy or Litigation Hold guidance when assessing inactive mailbox procedures.",
       "keyChanges": [
         {
-          "title": "Large DDGs may require up to two hours for membership calculation",
-          "detail": "The updated guidance says calculation can take up to two hours for newly created dynamic distribution groups with more than 5,000 members and for recalculations of groups with 5,000 or more members. Existing membership remains active while recalculation is underway.",
+          "title": "Dynamic distribution group guidance adds a two-hour calculation window",
+          "detail": "The documentation now says membership calculation can take up to two hours for newly created dynamic distribution groups with more than 5,000 members and for recalculations of groups with 5,000 or more members. Existing membership remains active during recalculation.",
           "product": "Recipients",
           "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
         },
         {
-          "title": "Legacy Android device-administrator policy guidance and examples were revised",
-          "detail": "The Mobile Device Mailbox Policies article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples involving Bluetooth, email-age, and password-related parameters. Administrators should review the examples before reusing them in scripts or procedures.",
+          "title": "Legacy Android device-administrator policies are marked deprecated or restricted",
+          "detail": "The Mobile Device Mailbox Policies article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples covering Bluetooth, email-age, and password-related parameters.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
+        },
+        {
+          "title": "Inactive-mailbox guidance now references Microsoft 365 retention policies",
+          "detail": "The security and compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referenced In-Place Hold or Litigation Hold.",
+          "product": "Security and compliance",
+          "sourceId": "doc-2026-12-02-security-and-compliance-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-01T04:50:08.630Z",
+      "generatedAt": "2026-12-02T05:58:33.494Z",
       "usage": {
-        "inputTokens": 1108,
-        "outputTokens": 719,
-        "costUsd": 0.001084
+        "inputTokens": 1246,
+        "outputTokens": 889,
+        "costUsd": 0.001316
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-01T04:50:08.630Z",
+  "generatedAt": "2026-12-02T05:58:33.494Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -613,18 +647,24 @@
       "outputTokens": 2247,
       "requests": 3,
       "costUsd": 0.003343
+    },
+    "2026-12-02": {
+      "inputTokens": 3362,
+      "outputTokens": 2249,
+      "requests": 3,
+      "costUsd": 0.003371
     }
   },
   "lastRun": {
-    "inputTokens": 3235,
-    "outputTokens": 2247,
+    "inputTokens": 3362,
+    "outputTokens": 2249,
     "requests": 3,
-    "costUsd": 0.003343
+    "costUsd": 0.003371
   },
   "totalUsage": {
-    "inputTokens": 54568,
-    "outputTokens": 54589,
-    "requests": 33,
-    "costUsd": 0.07642
+    "inputTokens": 57930,
+    "outputTokens": 56838,
+    "requests": 36,
+    "costUsd": 0.079791
   }
 }
