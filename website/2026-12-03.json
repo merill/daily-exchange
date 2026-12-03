@@ -1,0 +1,232 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "patch": "diff --git a/Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md b/Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md\nindex 34bdb38..0eec676 100644\n--- a/Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md\n+++ b/Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md\n@@ -21,7 +21,7 @@ ms.localizationpriority: medium\n ms.assetid: faf1efd1-3b0c-411a-804d-17f37292eac0\n description: Admins in on-premises organizations that use the Built-in security add-on for on-premises mailboxes can follow these best-practice configuration recommendations.\n ms.service: exchange-online\n-ms.date: 2024-05-16T00:00:00.0000000Z\n+ms.date: 2026-12-01T00:00:00.0000000Z\n locale: en-us\n document_id: ea3eadd3-87eb-c456-9f3d-94b04afdbf0a\n document_version_independent_id: 574ef583-477b-7524-d4cc-c0d54b361ecb\n@@ -40,12 +40,12 @@ item_type: Content\n source_path: Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md\n cmProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b\n - https://authoring-docs-microsoft.poolparty.biz/devrel/609dad7f-61d2-4958-9386-e6e4bb38d61e\n-- https://authoring-docs-microsoft.poolparty.biz/devrel/1dd701e0-441f-4b0a-9806-aa47decc4e35\n spProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396\n - https://authoring-docs-microsoft.poolparty.biz/devrel/1af30562-083a-42e2-aad4-17ae29f4ad72\n-- https://authoring-docs-microsoft.poolparty.biz/devrel/0a2fc935-5977-4aa6-9f55-0be03bd2acb8\n platformId: 434ae4bc-49d8-ef46-ddc5-b7288c48d0c2\n ---\n \n@@ -77,14 +77,14 @@ These settings cover a range of features that are outside of security policies.\n \r\n | Security feature name | Standard | Strict | Comment |\r\n | --- | --- | --- | --- |\r\n-| Deploy the [Report Message add-in](/en-us/defender-office-365/submissions-users-report-message-add-in-configure) or the [Report Phishing add-in](/en-us/defender-office-365/submissions-users-report-message-add-in-configure) to improve end-user reporting of suspicious email. | Yes | Yes |  |\r\n+| Use the built-in Report button in supported Outlook clients to enable users to report suspicious email. If your organization currently uses the Report Message or Report Phishing add-ins, plan to transition to the built-in Report button. For more information, see [Transition from the Microsoft Report Message or the Report Phishing add-ins](/en-us/defender-office-365/submissions-users-report-message-add-in-configure). | Yes | Yes |  |\r\n | Schedule Malware and Spam Reports. | Yes | Yes |  |\r\n | Disable or monitor [automatic email forwarding to external domains](/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding). | Yes | Yes |  |\r\n | Verify that [audit logging is enabled](/en-us/purview/audit-log-enable-disable). | Yes | Yes |  |\r\n | [IMAP connectivity to mailbox](/en-us/Exchange/clients-and-mobile-in-exchange-online/pop3-and-imap4/enable-or-disable-pop3-or-imap4-access) | Disabled | Disabled |  |\r\n | [POP connectivity to mailbox](/en-us/Exchange/clients-and-mobile-in-exchange-online/pop3-and-imap4/enable-or-disable-pop3-or-imap4-access) | Disabled | Disabled |  |\r\n | Authenticated SMTP submission | Disabled | Disabled | Authenticated client SMTP submission (also known as client SMTP submission or SMTP AUTH) is required for POP3 and IMAP4 clients and applications and devices that generate and send email.  For instructions to enable and disable SMTP AUTH globally or selectively, see [Enable or disable authenticated client SMTP submission in Exchange Online](/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission). |\r\n-| EWS connectivity to mailbox | Disabled | Disabled | Outlook uses Exchange Web Services for free/busy, out-of-office settings, and calendar sharing. If you can't disable EWS globally, you have the following options: <br>- Use [Authentication policies](/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online) to prevent EWS from using Basic authentication if your clients support modern authentication (modern auth).<br>- Use [Client Access Rules](/en-us/exchange/clients-and-mobile-in-exchange-online/client-access-rules/client-access-rules) to limit EWS to specific users or source IP addresses.<br>- Control EWS access to specific applications globally or per user. For instructions, see [Control access to EWS in Exchange](/en-us/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange).<br><br> The [Report message add-in](/en-us/defender-office-365/submissions-users-report-message-add-in-configure) and the [Report phishing add-in](/en-us/defender-office-365/submissions-users-report-message-add-in-configure) uses REST by default in supported environments, but will fall back to EWS if REST isn't available. The supported environments that use REST are:<br>- Exchange Online<br>- Exchange 2019 or Exchange 2016<br>- Current Outlook for Windows from a Microsoft 365 subscription or one-time purchase Outlook 2019.<br>- Current Outlook for Mac from a Microsoft 365 subscription or one-time purchase Outlook for Mac 2016 or later.<br>- Outlook for iOS and Android<br>- Outlook on the web |\r\n+| EWS connectivity to mailbox | Disabled | Disabled | Outlook uses Exchange Web Services for free/busy, out-of-office settings, and calendar sharing. If you can't disable EWS globally, you have the following options: <br>- Use [Authentication policies](/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online) to prevent EWS from using Basic authentication if your clients support modern authentication (modern auth).<br>- Control EWS access to specific applications globally or per user. For instructions, see [Control access to EWS in Exchange](/en-us/exchange/client-developer/exchange-web-services/how-to-control-access-to-ews-in-exchange).<br><br> The [Report message add-in](/en-us/defender-office-365/submissions-users-report-message-add-in-configure) and the [Report phishing add-in](/en-us/defender-office-365/submissions-users-report-message-add-in-configure) uses REST by default in supported environments, but will fall back to EWS if REST isn't available. The supported environments that use REST are:<br>- Exchange Online<br>- Exchange 2019 or Exchange 2016<br>- Current Outlook for Windows from a Microsoft 365 subscription or one-time purchase Outlook 2019.<br>- Current Outlook for Mac from a Microsoft 365 subscription or one-time purchase Outlook for Mac 2016 or later.<br>- Outlook for iOS and Android<br>- Outlook on the web |\r\n | [PowerShell connectivity](/en-us/powershell/exchange/disable-access-to-exchange-online-powershell) | Disabled | Disabled | Available for mailbox users or mail users (user objects returned by the [Get-User](/en-us/powershell/module/exchangepowershell/get-user) cmdlet). |\r\n | Use [spoof intelligence](/en-us/defender-office-365/anti-spoofing-spoof-intelligence) to add senders to your allow list | Yes | Yes |  |\r\n | [Directory-Based Edge Blocking (DBEB)](/en-us/exchange/mail-flow-best-practices/use-directory-based-edge-blocking) | Enabled | Enabled | Domain Type = Authoritative |\r\n",
+      "baseCommitSha": "843d4c01fa4587f6fa014a66aecd74ad8af45923",
+      "commitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitMessage": "Mirror Learn: 10 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-02 08:21:06 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/standalone-eop/best-practices-for-configuring-eop",
+      "eventId": "exchange-docs:b26f896dbf72e07720d4e39cf481992157bb5a39:modified:Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md",
+      "firstSeenAt": "2026-12-03T10:27:13.684Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "EOP guidance recommends Outlook’s built-in Report button",
+        "summary": "The guidance now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition.",
+        "adminImpact": "Review your organization’s suspicious-email reporting setup and assess whether a transition from the add-ins is needed.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "patch": "diff --git a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md\nindex 5cae972..7d7ff4c 100644\n--- a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md\n+++ b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md\n@@ -14,8 +14,8 @@ feedback_product_url: ''\n ms.localizationpriority: medium\n description: Learn how to opt in to Exchange Online endpoint for legacy TLS clients using POP3/IMAP4.\n ms.topic: overview\n-author: alekyaj\n-ms.author: serdars\n+author: Srividyavaranasi\n+ms.author: srvar\n ms.reviewer: \n ms.collection:\n - exchange-online\n@@ -24,7 +24,7 @@ audience: ITPro\n ms.service: exchange-online\n f1.keywords:\n - NOCSH\n-ms.date: 2022-12-15T00:00:00.0000000Z\n+ms.date: 2026-12-01T00:00:00.0000000Z\n locale: en-us\n document_id: 06769aa2-9df7-8567-4099-4d04da11291d\n document_version_independent_id: d5d94eac-041c-746d-658d-b2d1ac8dc059\n@@ -52,7 +52,7 @@ platformId: 4f555414-699d-5edf-b0ea-ed9d1e0722d0\n \n Exchange Online no longer supports use of TLS1.0 and TLS1.1 in the service as of October 2020. This change is due to security and compliance requirements for our service. While no longer supported, our servers still allow clients to use those older versions of TLS when connecting to the POP3/IMAP4 endpoint (outlook.office365.com).\r\n \r\n-In 2022, we plan to completely disable those older TLS versions to secure our customers, and meet those security and compliance requirements. However, due to significant usage, we've created an opt-in endpoint that legacy clients can use with TLS1.0 and TLS1.1.\r\n+Dedicated opt-in endpoints are documented for POP3 and IMAP4 clients that require these older TLS versions\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "843d4c01fa4587f6fa014a66aecd74ad8af45923",
+      "commitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitMessage": "Mirror Learn: 10 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-02 08:21:06 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4",
+      "eventId": "exchange-docs:b26f896dbf72e07720d4e39cf481992157bb5a39:modified:Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md",
+      "firstSeenAt": "2026-12-03T10:27:13.703Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Legacy TLS endpoint guidance updated",
+        "summary": "The article now documents dedicated opt-in endpoints for POP3 and IMAP4 clients requiring TLS 1.0 or TLS 1.1. Author and publication metadata were also updated.",
+        "adminImpact": "Administrators supporting legacy POP3 or IMAP4 clients should use the updated endpoint guidance.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md b/Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md\nindex 6a431ba..5c9631a 100644\n--- a/Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md\n+++ b/Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md\n@@ -25,7 +25,7 @@ f1.keywords:\n - NOCSH\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: ec98985c-8f7e-72cc-0336-79f9bf161dbd\n document_version_independent_id: 6c092bac-72a5-8aec-b65b-ebb3fa5a1096\n@@ -62,7 +62,7 @@ To validate and troubleshoot mail flow from Microsoft 365 or Office 365 to your\n \r\n For more information, see [Validate connectors](use-connectors-to-configure-mail-flow/validate-connectors)\r\n \r\n-Mail flow issues can also happen when your MX record is not setup correctly. To verify your MX record, see [Find and fix issues after adding your domain or DNS records](/en-us/microsoft-365/admin/get-help-with-domains/find-and-fix-issues).\r\n+Mail flow issues can also happen when your MX record is not set up correctly. To verify your MX record, see [Find and fix issues after adding your domain or DNS records](/en-us/microsoft-365/admin/get-help-with-domains/find-and-fix-issues).\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "843d4c01fa4587f6fa014a66aecd74ad8af45923",
+      "commitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitMessage": "Mirror Learn: 10 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-02 08:21:06 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/test-mail-flow",
+      "eventId": "exchange-docs:b26f896dbf72e07720d4e39cf481992157bb5a39:modified:Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md",
+      "firstSeenAt": "2026-12-03T10:27:13.714Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "MX record wording corrected",
+        "summary": "The documentation changes “not setup correctly” to “not set up correctly” and updates the page date metadata.",
+        "adminImpact": "No administrator action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md b/Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md\nindex b63c6e7..40e3201 100644\n--- a/Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md\n+++ b/Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md\n@@ -25,7 +25,7 @@ f1.keywords:\n - NOCSH\n description: Admins can learn about the mail flow troubleshooting options in Microsoft 365 or Office 365.\n audience: ITPro\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: f9108de4-e74c-0d0f-a380-0a9a8a2f0b22\n document_version_independent_id: 51dc0b18-03e3-e9e2-d427-e559e56e10a1\n@@ -78,7 +78,7 @@ Mail flow issues can also happen when your MX record isn't set up correctly. To\n \r\n If you're a service provider for Office 365 customers and also an Office 365 customer, then ensure that you don't create an inbound connector of on-premises type using a certificate domain that's same as any of your customers use to send email to Office 365.\r\n \r\n-For example, if you're Contoso service provider that offers a filtering service for some Office 365 customers, you route emails to Office 365 after you processed them. For this route, you use a TLS certificate with domain name (or SAN) *ContosoService.com*. However, Contoso service is also an Office 365 customer, your firm needs to relay emails to Office 365. In this route, don't use certificate domain *ContosoService.com*, and don't create an inbound connector using this certificate domain *ContosoService.com*. This misconfiguration could cause mail loop for your customers. You must relay your firm's email using a different certificate and configure that certificate domain in the connector.\r\n+For example, if you're Contoso service provider that offers a filtering service for some Office 365 customers, you route emails to Office 365 after you processed them. For this route, you use a TLS certificate with domain name (or SAN) *ContosoService.com*. However, Contoso service is also an Office 365 customer, your firm needs to relay emails to Office 365. In this route, don't use certificate domain *ContosoService.com*, and don't create an inbound connector using this certificate domain *ContosoService.com*. This misconfiguration could cause a mail loop for your customers. You must relay your firm's email using a different certificate and configure that certificate domain in the connector.\r\n \r\n ## For more information\r\n \r\n",
+      "baseCommitSha": "843d4c01fa4587f6fa014a66aecd74ad8af45923",
+      "commitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitMessage": "Mirror Learn: 10 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-02 08:21:06 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/troubleshoot-mail-flow",
+      "eventId": "exchange-docs:b26f896dbf72e07720d4e39cf481992157bb5a39:modified:Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md",
+      "firstSeenAt": "2026-12-03T10:27:13.719Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Mail-flow troubleshooting documentation updated",
+        "summary": "The page date was updated to December 2, 2026, and its TLS certificate mail-routing example was revised.",
+        "adminImpact": "Review the updated guidance when troubleshooting mail flow; no administrator action is specified.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md\nindex 8c56b28..df67aaa 100644\n--- a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md\n+++ b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md\n@@ -23,7 +23,7 @@ f1.keywords:\n ms.collection: exchange-online\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: 2bfe7d75-e6b7-1e78-7978-5c84dcced8b1\n document_version_independent_id: f41c0a31-2ae9-1ed6-5eea-40722f3bae6c\n@@ -61,7 +61,7 @@ Setting up a connector to exchange mail with a partner organization is optional;\n \r\n If email messages don't meet the security restrictions that you specify, the messages will be rejected.\r\n \r\n-For more information on setting up, using, and managing connectors for mails exchange, see:\r\n+For more information on setting up, using, and managing connectors for mail exchange, see:\r\n \r\n - [Set up a connector to apply security restrictions to mail sent from Microsoft 365 or Office 365 to your partner organization](set-up-connectors-to-secure-mail-sent-to-partner-organization#set-up-a-connector-to-apply-security-restrictions-to-mail-sent-from-microsoft-365-or-office-365-to-your-partner-organization)\r\n - [Set up a connector to apply security restrictions to mail sent from your partner organization to Microsoft 365 or Office 365](set-up-connectors-to-secure-mail-sent-from-partner-organization#set-up-a-connector-to-apply-security-restrictions-to-mail-sent-from-your-partner-organization-to-microsoft-365-or-office-365)\r\n",
+      "baseCommitSha": "843d4c01fa4587f6fa014a66aecd74ad8af45923",
+      "commitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitMessage": "Mirror Learn: 10 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-02 08:21:06 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner",
+      "eventId": "exchange-docs:b26f896dbf72e07720d4e39cf481992157bb5a39:modified:Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md",
+      "firstSeenAt": "2026-12-03T10:27:13.724Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Connector guidance receives a date and wording update",
+        "summary": "The article’s last-updated date changed, and “mails exchange” was corrected to “mail exchange.”",
+        "adminImpact": "No administrator action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "patch": "diff --git a/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md b/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md\nindex a7130c7..8187ff5 100644\n--- a/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md\n+++ b/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md\n@@ -14,14 +14,14 @@ feedback_product_url: ''\n ms.localizationpriority: Low\n description: Learn about the changes to Modern Dynamic distribution groups in Exchange Online.\n ms.topic: article\n-author: AshaIyengar21\n+author: Srividyavaranasi\n+ms.author: srvar\n f1.keywords:\n - CSH\n-ms.author: serdars\n ms.reviewer: \n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2024-06-28T00:00:00.0000000Z\n+ms.date: 2026-12-01T00:00:00.0000000Z\n locale: en-us\n document_id: 4b225d9c-90c7-4b93-b66c-47b435c83e90\n document_version_independent_id: 3f6ad047-c00c-df59-4886-9d827f7a147a\n@@ -48,9 +48,9 @@ platformId: 3bb5ba4a-192c-625f-5a8a-46dbaa3c265a\n \n # Modern dynamic distribution groups in Exchange Online | Microsoft Learn\n \n-Dynamic distribution groups (DDGs) in Exchange Online are modernized to bring a more reliable, predictable, and better performing experience. This change reduces mail delivery latency, improve service reliability, and allow you to see the members of a DDG before sending a message.\r\n+Dynamic distribution groups (DDGs) in Exchange Online are modernized to bring a more reliable, predictable, and better performing experience. This change reduces mail delivery latency, improves service reliability, and allows you to see the members of a DDG before sending a message.\r\n \r\n-The membership list is now stored for each DDG and is updated once every 24 hours. You know exactly to whom the message is being sent, and it also addresses potential compliance issues. Storing the calculated list of members on the DDG object allows messages to be delivered more quickly and gives our service has greater reliability.\r\n+The membership list is now stored for each DDG and is updated once every 24 hours. You know exactly to whom the message is being sent, and it also addresses potential compliance issues. Storing the calculated list of members on the DDG object allows messages to be delivered more quickly and improves service reliability.\r\n \r\n ## DDG behavior changes\r\n \r\n@@ -59,15 +59,15 @@ The changes in behavior for dynamic distribution groups in Exchange Online are d\n | Area | Old behavior | New behavior |\r\n | --- | --- | --- |\r\n | Mail delivery latency | Unpredictable. The time it takes to deliver mail to a DDG depends on how complex the filters are on that DDG. | Faster and more predictable overall. You should see delivery times more in line with regular distribution groups. |\r\n-| Creation | DDGs could be used immediately after being created. | It takes 2 hours for the initial membership list to be calculated and be available for use. |\r\n-| Modification | DDGs could be used immediately after any changes were made | Users have to wait up to 2 hours for the membership list to be recalculated and links updated. |\r\n+| Creation | DDGs could be used immediately after being created. | For DDGs with 5,000 members or fewer, the membership list is populated immediately. For DDGs with more than 5,000 members, initial population can take up to 2 hours. |\r\n+| Modification | DDGs could be used immediately after any changes were made | For DDGs with 5,000 members or fewer, membership is recalculated immediately when membership rules are modified. For DDGs with more than 5,000 members, recalculation can take up to 2 hours. The previous membership list remains in use during recalculation. |\r\n | Membership list \"freshness\" | The list of members was up to date in real time. | The list of members for each DDG is refreshed every 24 hours. |\r\n \r\n Important\r\n \r\n-The list of DDG members might become stale. For example, a user leaves a department used as a filter for the DDG. They might continue to receive mail sent to the DDG for the next 24 hours util the membership list is refreshed.\r\n+The list of DDG members might become stale. For example, a user leaves a department used as a filter for the DDG. They might continue to receive mail sent to the DDG for the next 24 hours until the membership list is refreshed.\r\n \r\n-Mail flow rules (also known as transport rules) are also affected, rules use the membership list that's also refreshed once every 24 hours.\r\n+Mail flow rules (also known as transport rules) are also affected because they use the same membership list, which is refreshed at least once every 24 hours.\r\n \r\n ## View DDG members\r\n \r\n",
+      "baseCommitSha": "843d4c01fa4587f6fa014a66aecd74ad8af45923",
+      "commitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitMessage": "Mirror Learn: 10 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-02 08:21:06 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups",
+      "eventId": "exchange-docs:b26f896dbf72e07720d4e39cf481992157bb5a39:modified:Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md",
+      "firstSeenAt": "2026-12-03T10:27:13.735Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "DDG membership timing now depends on group size",
+        "summary": "DDGs with 5,000 or fewer members are populated or recalculated immediately. For larger DDGs, initial population or recalculation can take up to two hours. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
+        "adminImpact": "Plan for the longer processing window for larger DDGs and the 24-hour refresh window when evaluating recipients or mail flow rules.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 6,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 0 new, 6 updated, and 0 removed Exchange Online documentation files across 4 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Exchange Online Protection",
+        "summary": "The guidance now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition.",
+        "sourceFiles": [
+          "Exchange/ExchangeHybrid/standalone-eop/best-practices-for-configuring-eop.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Clients and mobile",
+        "summary": "The article now documents dedicated opt-in endpoints for POP3 and IMAP4 clients requiring TLS 1.0 or TLS 1.1. Author and publication metadata were also updated.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Mail flow",
+        "summary": "The documentation changes “not setup correctly” to “not set up correctly” and updates the page date metadata. The page date was updated to December 2, 2026, and its TLS certificate mail-routing example was revised. The article’s last-updated date changed, and “mails exchange” was corrected to “mail exchange.”",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/mail-flow-best-practices/test-mail-flow.md",
+          "Exchange/ExchangeOnline/mail-flow-best-practices/troubleshoot-mail-flow.md",
+          "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/set-up-connectors-for-secure-mail-flow-with-a-partner.md"
+        ]
+      },
+      {
+        "category": "Feature update",
+        "title": "Recipients and address books",
+        "summary": "DDGs with 5,000 or fewer members are populated or recalculated immediately. For larger DDGs, initial population or recalculation can take up to two hours. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/recipients-in-exchange-online/manage-dynamic-distribution-groups/modern-dynamic-distribution-groups.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Exchange Online Protection",
+        "detail": "The guidance now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Clients and mobile",
+        "detail": "The article now documents dedicated opt-in endpoints for POP3 and IMAP4 clients requiring TLS 1.0 or TLS 1.1. Author and publication metadata were also updated."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Mail flow",
+        "detail": "The documentation changes “not setup correctly” to “not set up correctly” and updates the page date metadata. The page date was updated to December 2, 2026, and its TLS certificate mail-routing example was revised. The article’s last-updated date changed, and “mails exchange” was corrected to “mail exchange.”"
+      },
+      {
+        "category": "Feature update",
+        "headline": "Recipients and address books",
+        "detail": "DDGs with 5,000 or fewer members are populated or recalculated immediately. For larger DDGs, initial population or recalculation can take up to two hours. Membership lists refresh at least every 24 hours, and mail flow rules use the same list."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}

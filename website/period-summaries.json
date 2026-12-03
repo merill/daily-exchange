@@ -301,6 +301,40 @@
         "outputTokens": 526,
         "costUsd": 0.000835
       }
+    },
+    "2026-12-03": {
+      "headline": "EOP guidance now recommends Outlook’s built-in Report button",
+      "overview": "The clearest administrator-facing change is in EOP best-practices guidance: supported Outlook clients’ built-in Report button is now recommended, while organizations using the Report Message or Report Phishing add-ins are told to plan a transition. Exchange Online also documents dedicated opt-in endpoints for legacy POP3 and IMAP4 clients requiring TLS 1.0 or TLS 1.1, while dynamic distribution group guidance spells out its processing and refresh windows. The remaining edits are mainly wording, metadata, and a revised TLS certificate mail-routing example.",
+      "adminImpact": "Review suspicious-email reporting configurations and assess whether a transition from the Report Message or Report Phishing add-ins is needed. Identify legacy POP3 or IMAP4 clients that require TLS 1.0 or TLS 1.1 and follow the updated endpoint guidance. Account for up to two hours of processing for larger dynamic distribution groups and the 24-hour membership refresh window when evaluating recipients or mail-flow rules.",
+      "keyChanges": [
+        {
+          "title": "EOP guidance recommends built-in Outlook reporting",
+          "detail": "The best-practices guidance now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition.",
+          "product": "EOP",
+          "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
+        },
+        {
+          "title": "Legacy POP3 and IMAP4 clients get dedicated TLS endpoint guidance",
+          "detail": "The updated article documents dedicated opt-in Exchange Online endpoints for POP3 and IMAP4 clients that require TLS 1.0 or TLS 1.1. Administrators supporting those legacy clients should use the updated endpoint guidance.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-03-opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4-02"
+        },
+        {
+          "title": "Dynamic distribution group timing is spelled out",
+          "detail": "Dynamic distribution groups with 5,000 or fewer members are populated or recalculated immediately. For larger groups, initial population or recalculation can take up to two hours; membership lists refresh at least every 24 hours, and mail-flow rules use the same list.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-03T10:27:23.722Z",
+      "usage": {
+        "inputTokens": 1630,
+        "outputTokens": 2347,
+        "costUsd": 0.003142
+      }
     }
   },
   "weeks": {
@@ -465,37 +499,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "Dynamic distribution groups may take two hours to recalculate at 5,000-member threshold",
-      "overview": "Microsoft’s Exchange guidance now specifies a two-hour membership-calculation window for large or newly created dynamic distribution groups, updates inactive-mailbox guidance to reference Microsoft 365 retention policies, and marks certain legacy Android device-administrator policies as deprecated or restricted.",
-      "adminImpact": "Allow up to two hours for affected dynamic distribution groups to become fully ready or reflect changed membership rules. Update administrative procedures and scripts using the revised Mobile Device Mailbox Policy examples, and use the updated retention-policy or Litigation Hold guidance when reviewing inactive mailbox creation. No deadline or required action is stated for the inactive-mailbox guidance.",
+      "headline": "Microsoft clarifies two-hour processing window for large dynamic distribution groups",
+      "overview": "Updated Exchange guidance specifies that dynamic distribution groups with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours; membership lists refresh at least every 24 hours. EOP guidance recommends Outlook’s built-in Report button, while separate updates cover legacy-TLS POP3/IMAP4 endpoints, restricted Android device-administrator policies, and inactive-mailbox creation through retention policy or Litigation Hold. Other changes were limited to terminology, page metadata, or a revised mail-flow example.",
+      "adminImpact": "Allow for the documented DDG processing and refresh windows when evaluating recipients or mail-flow rules. Review suspicious-email reporting configurations, legacy POP3/IMAP4 endpoint settings, and scripts using mobile-device mailbox policy parameters. Review inactive-mailbox guidance against current retention and hold practices; no deadline or mandatory action is stated.",
       "keyChanges": [
         {
-          "title": "Large dynamic distribution groups may need two hours to calculate membership",
-          "detail": "The guidance now says membership calculation can take up to two hours for newly created dynamic distribution groups with more than 5,000 members and for recalculations of groups with 5,000 or more members. Existing membership remains active during recalculation.",
+          "title": "DDG processing and refresh windows are now explicit",
+          "detail": "The guidance says DDGs with 5,000 or fewer members populate or recalculate immediately. Larger DDGs can take up to two hours for initial population or recalculation, membership lists refresh at least every 24 hours, and mail-flow rules use the same list.",
           "product": "Recipients",
-          "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
+          "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         },
         {
-          "title": "Inactive-mailbox guidance now names Microsoft 365 retention policies",
-          "detail": "The Security and Compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referred to In-Place Hold or Litigation Hold.",
-          "product": "Security and compliance",
-          "sourceId": "doc-2026-12-02-security-and-compliance-01"
+          "title": "EOP guidance recommends Outlook’s built-in Report button",
+          "detail": "The updated best-practices guidance recommends the built-in Report button in supported Outlook clients and tells organizations using the Report Message or Report Phishing add-ins to plan a transition.",
+          "product": "EOP",
+          "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
         },
         {
-          "title": "Legacy Android device-administrator policies are marked deprecated or restricted",
-          "detail": "The Mobile Device Mailbox Policies guidance now identifies certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples for Bluetooth, email-age, and password-related parameters.",
+          "title": "Dedicated legacy-TLS endpoints are documented for POP3 and IMAP4",
+          "detail": "The article now documents opt-in Exchange Online endpoints for POP3 and IMAP4 clients that require TLS 1.0 or TLS 1.1. Administrators supporting those clients should use the updated endpoint guidance.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-03-opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4-02"
+        },
+        {
+          "title": "Legacy Android mailbox-policy limits and PowerShell examples were revised",
+          "detail": "Certain legacy Android device-administrator policies are now described as deprecated or restricted, and examples for Bluetooth, email-age, and password-related parameters were revised. Administrators should review the examples before reusing them in scripts or procedures.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
+        },
+        {
+          "title": "Inactive-mailbox guidance now cites retention policy or Litigation Hold",
+          "detail": "The security and compliance guidance says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referenced In-Place Hold or Litigation Hold.",
+          "product": "Security and compliance",
+          "sourceId": "doc-2026-12-02-security-and-compliance-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:58:33.494Z",
+      "generatedAt": "2026-12-03T10:27:23.722Z",
       "usage": {
-        "inputTokens": 1097,
-        "outputTokens": 834,
-        "costUsd": 0.00122
+        "inputTokens": 1819,
+        "outputTokens": 2714,
+        "costUsd": 0.003621
       }
     }
   },
@@ -547,25 +593,37 @@
       }
     },
     "2026-12": {
-      "headline": "Large dynamic distribution groups now carry a two-hour membership-calculation window",
-      "overview": "December’s three Exchange documentation updates clarify timing for large dynamic distribution groups, revise legacy Android mobile-policy guidance, and update the documented methods for creating inactive mailboxes.",
-      "adminImpact": "Allow up to two hours for newly created or recalculating large dynamic distribution groups to become fully ready or reflect changed membership. Review revised Mobile Device Mailbox Policy PowerShell examples before using them, and apply the updated retention-policy or Litigation Hold guidance when assessing inactive mailbox procedures.",
+      "headline": "Exchange Online guidance sets a two-hour calculation window for large dynamic groups",
+      "overview": "Updated Exchange Online guidance says dynamic distribution groups with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours. Membership lists refresh at least every 24 hours, and mail-flow rules use the same list. Other substantive revisions cover EOP reporting, legacy-TLS POP3/IMAP4 endpoints, Android device-admin policies, and inactive-mailbox guidance. Three mail-flow updates were limited to terminology, page metadata, or a revised TLS certificate example.",
+      "adminImpact": "Plan recipient evaluation and mail-flow testing around the documented dynamic distribution group processing and 24-hour refresh windows. Assess whether organizations using the Report Message or Report Phishing add-ins should transition to Outlook's built-in Report button, review legacy POP3/IMAP4 configurations against the updated endpoint guidance, and check scripts using affected mobile-policy parameters. Use the revised retention-policy and Litigation Hold guidance when reviewing inactive mailboxes; no deadline or mandatory action is stated.",
       "keyChanges": [
         {
-          "title": "Dynamic distribution group guidance adds a two-hour calculation window",
-          "detail": "The documentation now says membership calculation can take up to two hours for newly created dynamic distribution groups with more than 5,000 members and for recalculations of groups with 5,000 or more members. Existing membership remains active during recalculation.",
+          "title": "Dynamic distribution groups have explicit population and refresh windows",
+          "detail": "The updated guidance says groups with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours. Membership lists refresh at least every 24 hours, and mail-flow rules use the same list.",
           "product": "Recipients",
-          "sourceId": "doc-2026-12-01-create-manage-dynamic-distribution-groups-02"
+          "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         },
         {
-          "title": "Legacy Android device-administrator policies are marked deprecated or restricted",
-          "detail": "The Mobile Device Mailbox Policies article now describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples covering Bluetooth, email-age, and password-related parameters.",
+          "title": "EOP guidance favors Outlook's built-in Report button",
+          "detail": "The guidance now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition. Administrators should assess their current suspicious-email reporting setup.",
+          "product": "EOP",
+          "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
+        },
+        {
+          "title": "POP3 and IMAP4 guidance documents dedicated legacy-TLS endpoints",
+          "detail": "The updated article documents dedicated opt-in endpoints for clients requiring TLS 1.0 or TLS 1.1. Administrators supporting legacy POP3 or IMAP4 clients should use the revised endpoint instructions.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-03-opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4-02"
+        },
+        {
+          "title": "Mobile policy guidance flags legacy Android device-admin settings",
+          "detail": "The Mobile Device Mailbox Policies article describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples covering Bluetooth, email-age, and password-related parameters. Review the examples before reusing them in scripts or procedures.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
         },
         {
-          "title": "Inactive-mailbox guidance now references Microsoft 365 retention policies",
-          "detail": "The security and compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referenced In-Place Hold or Litigation Hold.",
+          "title": "Inactive-mailbox guidance now cites retention policy or Litigation Hold",
+          "detail": "Security and compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referenced In-Place Hold or Litigation Hold. Use the revised guidance when reviewing inactive-mailbox practices.",
           "product": "Security and compliance",
           "sourceId": "doc-2026-12-02-security-and-compliance-01"
         }
@@ -573,16 +631,16 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-02T05:58:33.494Z",
+      "generatedAt": "2026-12-03T10:27:23.722Z",
       "usage": {
-        "inputTokens": 1246,
-        "outputTokens": 889,
-        "costUsd": 0.001316
+        "inputTokens": 2016,
+        "outputTokens": 3785,
+        "costUsd": 0.004945
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-02T05:58:33.494Z",
+  "generatedAt": "2026-12-03T10:27:23.722Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -653,18 +711,24 @@
       "outputTokens": 2249,
       "requests": 3,
       "costUsd": 0.003371
+    },
+    "2026-12-03": {
+      "inputTokens": 5465,
+      "outputTokens": 8846,
+      "requests": 3,
+      "costUsd": 0.011708
     }
   },
   "lastRun": {
-    "inputTokens": 3362,
-    "outputTokens": 2249,
+    "inputTokens": 5465,
+    "outputTokens": 8846,
     "requests": 3,
-    "costUsd": 0.003371
+    "costUsd": 0.011708
   },
   "totalUsage": {
-    "inputTokens": 57930,
-    "outputTokens": 56838,
-    "requests": 36,
-    "costUsd": 0.079791
+    "inputTokens": 63395,
+    "outputTokens": 65684,
+    "requests": 39,
+    "costUsd": 0.091499
   }
 }
