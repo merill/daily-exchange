@@ -335,6 +335,52 @@
         "outputTokens": 2347,
         "costUsd": 0.003142
       }
+    },
+    "2026-12-04": {
+      "headline": "Exchange Multi-Geo guidance highlights mailbox placement and cross-geo sharing limits",
+      "overview": "The period’s most consequential updates are administrator guidance for Exchange Multi-Geo, audit-log IP geolocation, and authentication decisions. The remaining changes are largely navigation, terminology, metadata, and existing-example refinements, with mobile-device policy documentation also gaining more precise limits and behavior.",
+      "adminImpact": "Administrators planning Multi-Geo deployments should review mailbox-placement and unsupported-scenario guidance. Teams investigating audit records should not treat an unexpected public IP geolocation as proof of processing outside the expected region. Authentication and mobile-device administrators should also review the updated warnings and documented limits before changing policies or handling incidents.",
+      "keyChanges": [
+        {
+          "title": "Multi-Geo guidance now documents mailbox placement and limitations",
+          "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, mailbox provisioning and moves, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders. Administrators can use it to plan placement while avoiding unsupported locations and sharing scenarios.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
+        },
+        {
+          "title": "Audit-log IP geography now includes a backend-server explanation",
+          "detail": "The new guidance explains that audit records can contain private backend server IP addresses whose public geolocation differs from the server’s physical region. Microsoft internal tools can verify server location, while the Microsoft IP Range GeoLocation dataset provides available public location data; administrators can contact Microsoft Support for confirmation.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-04-understand-ip-address-geolocation-in-exchange-online-audit-logs-02"
+        },
+        {
+          "title": "Client Access Rules are explicitly identified as retired and unsupported",
+          "detail": "The Clients and Mobile page now states that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link now points to retirement information and modern authentication alternatives.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
+        },
+        {
+          "title": "Disabling modern authentication may disconnect affected Outlook clients",
+          "detail": "The guidance identifies OAuth 2.0 and Microsoft Authentication Library material and warns that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable. Administrators should review this warning before disabling the setting.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-enable-or-disable-modern-authentication-for-outlook-in-exchange-online-04"
+        },
+        {
+          "title": "Exchange ActiveSync guidance specifies password and remote-wipe behavior",
+          "detail": "The documented mobile-device password range is now 1–16 characters, with a default of 4. Remote-wipe results depend on the mobile client and wipe command, ranging from removing Exchange account data to erasing all device data.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-exchange-activesync-05"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-04T08:40:26.245Z",
+      "usage": {
+        "inputTokens": 2873,
+        "outputTokens": 3391,
+        "costUsd": 0.004644
+      }
     }
   },
   "weeks": {
@@ -499,49 +545,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "Microsoft clarifies two-hour processing window for large dynamic distribution groups",
-      "overview": "Updated Exchange guidance specifies that dynamic distribution groups with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours; membership lists refresh at least every 24 hours. EOP guidance recommends Outlook’s built-in Report button, while separate updates cover legacy-TLS POP3/IMAP4 endpoints, restricted Android device-administrator policies, and inactive-mailbox creation through retention policy or Litigation Hold. Other changes were limited to terminology, page metadata, or a revised mail-flow example.",
-      "adminImpact": "Allow for the documented DDG processing and refresh windows when evaluating recipients or mail-flow rules. Review suspicious-email reporting configurations, legacy POP3/IMAP4 endpoint settings, and scripts using mobile-device mailbox policy parameters. Review inactive-mailbox guidance against current retention and hold practices; no deadline or mandatory action is stated.",
+      "headline": "Client Access Rules retirement sharpens Exchange Online’s modern-authentication guidance",
+      "overview": "Most of the week’s entries were navigation, terminology, or example corrections, but several updates have direct planning value. Microsoft Learn now explicitly records the September 2025 retirement and unsupported status of Client Access Rules, warns about Outlook connectivity when modern authentication is disabled, clarifies dynamic distribution group timing, adds Exchange Multi-Geo planning guidance, and recommends Outlook’s built-in suspicious-email reporting.",
+      "adminImpact": "Review procedures that still reference Client Access Rules or Basic authentication, and assess the Outlook connectivity warning before changing modern-authentication settings. Allow for dynamic distribution group processing windows, incorporate Multi-Geo limitations into mailbox-placement designs, and evaluate whether suspicious-email reporting should transition from add-ins to the built-in Report button.",
       "keyChanges": [
         {
-          "title": "DDG processing and refresh windows are now explicit",
-          "detail": "The guidance says DDGs with 5,000 or fewer members populate or recalculate immediately. Larger DDGs can take up to two hours for initial population or recalculation, membership lists refresh at least every 24 hours, and mail-flow rules use the same list.",
+          "title": "Client Access Rules are documented as retired and unsupported",
+          "detail": "The Clients And Mobile guidance now states that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link now points to retirement information and modern-authentication alternatives, so procedures relying on those capabilities should be reviewed.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
+        },
+        {
+          "title": "Disabling modern authentication can break Outlook for Windows connectivity",
+          "detail": "The Outlook in Exchange Online article now identifies OAuth 2.0 and Microsoft Authentication Library guidance and warns that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable. Review this warning before making that setting change.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-enable-or-disable-modern-authentication-for-outlook-in-exchange-online-04"
+        },
+        {
+          "title": "Dynamic distribution group processing windows are now explicit",
+          "detail": "DDGs with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours for initial population or recalculation. Membership lists refresh at least every 24 hours, and mail flow rules use the same list, so recipient and rule evaluations should account for those windows.",
           "product": "Recipients",
           "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         },
         {
-          "title": "EOP guidance recommends Outlook’s built-in Report button",
-          "detail": "The updated best-practices guidance recommends the built-in Report button in supported Outlook clients and tells organizations using the Report Message or Report Phishing add-ins to plan a transition.",
+          "title": "New Exchange Multi-Geo guidance details mailbox-placement limits",
+          "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, along with provisioning and mailbox moves. It also identifies limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders for planning purposes.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
+        },
+        {
+          "title": "EOP guidance favors Outlook’s built-in suspicious-email reporting",
+          "detail": "Best-practices guidance now recommends the built-in Report button in supported Outlook clients and tells organizations using the Report Message or Report Phishing add-ins to plan a transition. Review current reporting workflows against that guidance.",
           "product": "EOP",
           "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
-        },
-        {
-          "title": "Dedicated legacy-TLS endpoints are documented for POP3 and IMAP4",
-          "detail": "The article now documents opt-in Exchange Online endpoints for POP3 and IMAP4 clients that require TLS 1.0 or TLS 1.1. Administrators supporting those clients should use the updated endpoint guidance.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-03-opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4-02"
-        },
-        {
-          "title": "Legacy Android mailbox-policy limits and PowerShell examples were revised",
-          "detail": "Certain legacy Android device-administrator policies are now described as deprecated or restricted, and examples for Bluetooth, email-age, and password-related parameters were revised. Administrators should review the examples before reusing them in scripts or procedures.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
-        },
-        {
-          "title": "Inactive-mailbox guidance now cites retention policy or Litigation Hold",
-          "detail": "The security and compliance guidance says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referenced In-Place Hold or Litigation Hold.",
-          "product": "Security and compliance",
-          "sourceId": "doc-2026-12-02-security-and-compliance-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:27:23.722Z",
+      "generatedAt": "2026-12-04T08:40:26.245Z",
       "usage": {
-        "inputTokens": 1819,
-        "outputTokens": 2714,
-        "costUsd": 0.003621
+        "inputTokens": 3785,
+        "outputTokens": 2953,
+        "costUsd": 0.004301
       }
     }
   },
@@ -593,54 +639,54 @@
       }
     },
     "2026-12": {
-      "headline": "Exchange Online guidance sets a two-hour calculation window for large dynamic groups",
-      "overview": "Updated Exchange Online guidance says dynamic distribution groups with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours. Membership lists refresh at least every 24 hours, and mail-flow rules use the same list. Other substantive revisions cover EOP reporting, legacy-TLS POP3/IMAP4 endpoints, Android device-admin policies, and inactive-mailbox guidance. Three mail-flow updates were limited to terminology, page metadata, or a revised TLS certificate example.",
-      "adminImpact": "Plan recipient evaluation and mail-flow testing around the documented dynamic distribution group processing and 24-hour refresh windows. Assess whether organizations using the Report Message or Report Phishing add-ins should transition to Outlook's built-in Report button, review legacy POP3/IMAP4 configurations against the updated endpoint guidance, and check scripts using affected mobile-policy parameters. Use the revised retention-policy and Litigation Hold guidance when reviewing inactive mailboxes; no deadline or mandatory action is stated.",
+      "headline": "Retired Client Access Rules and new Multi-Geo guidance sharpen Exchange Online planning",
+      "overview": "December’s most consequential updates clarify the unsupported status of Client Access Rules, warn about Outlook connectivity when modern authentication is disabled, and add planning guidance for Exchange Multi-Geo. Administrators also get clearer timing for large dynamic distribution groups and a recommendation to move suspicious-email reporting toward Outlook’s built-in Report button. The remaining changes were mainly navigation, terminology, metadata, and example corrections.",
+      "adminImpact": "Review procedures that still reference Client Access Rules or Basic authentication, and assess the Outlook connectivity risk before disabling modern authentication. Use the Multi-Geo limitations and dynamic distribution group processing windows in service planning, and evaluate whether reporting add-ins should transition to Outlook’s built-in reporting capability.",
       "keyChanges": [
         {
-          "title": "Dynamic distribution groups have explicit population and refresh windows",
-          "detail": "The updated guidance says groups with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours. Membership lists refresh at least every 24 hours, and mail-flow rules use the same list.",
+          "title": "Client Access Rules are explicitly documented as retired and unsupported",
+          "detail": "The Clients and mobile guidance now records that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link points administrators to retirement information and modern authentication alternatives.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
+        },
+        {
+          "title": "Disabling modern authentication can prevent affected Outlook clients from connecting",
+          "detail": "The guidance identifies OAuth 2.0 and Microsoft Authentication Library resources and warns that affected Outlook for Windows clients may be unable to connect when modern authentication is disabled because Basic authentication is unavailable.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-enable-or-disable-modern-authentication-for-outlook-in-exchange-online-04"
+        },
+        {
+          "title": "New Multi-Geo guidance details mailbox placement and service limitations",
+          "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, mailbox provisioning and moves, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
+        },
+        {
+          "title": "Large dynamic distribution groups may take two hours to recalculate",
+          "detail": "The updated guidance says groups with 5,000 or fewer members are populated or recalculated immediately, while larger groups can take up to two hours for initial population or recalculation. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
           "product": "Recipients",
           "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         },
         {
-          "title": "EOP guidance favors Outlook's built-in Report button",
-          "detail": "The guidance now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition. Administrators should assess their current suspicious-email reporting setup.",
+          "title": "Exchange Online guidance favors Outlook’s built-in suspicious-email reporting",
+          "detail": "The EOP best-practices page now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition.",
           "product": "EOP",
           "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
-        },
-        {
-          "title": "POP3 and IMAP4 guidance documents dedicated legacy-TLS endpoints",
-          "detail": "The updated article documents dedicated opt-in endpoints for clients requiring TLS 1.0 or TLS 1.1. Administrators supporting legacy POP3 or IMAP4 clients should use the revised endpoint instructions.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-03-opt-in-exchange-online-endpoint-for-legacy-tls-using-pop3-or-imap4-02"
-        },
-        {
-          "title": "Mobile policy guidance flags legacy Android device-admin settings",
-          "detail": "The Mobile Device Mailbox Policies article describes certain legacy Android device-administrator policies as deprecated or restricted and revises PowerShell examples covering Bluetooth, email-age, and password-related parameters. Review the examples before reusing them in scripts or procedures.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-01-mobile-device-mailbox-policies-01"
-        },
-        {
-          "title": "Inactive-mailbox guidance now cites retention policy or Litigation Hold",
-          "detail": "Security and compliance guidance now says inactive mailboxes can be created by applying a Microsoft 365 retention policy or Litigation Hold, replacing wording that referenced In-Place Hold or Litigation Hold. Use the revised guidance when reviewing inactive-mailbox practices.",
-          "product": "Security and compliance",
-          "sourceId": "doc-2026-12-02-security-and-compliance-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-03T10:27:23.722Z",
+      "generatedAt": "2026-12-04T08:40:26.245Z",
       "usage": {
-        "inputTokens": 2016,
-        "outputTokens": 3785,
-        "costUsd": 0.004945
+        "inputTokens": 3954,
+        "outputTokens": 2153,
+        "costUsd": 0.003374
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-03T10:27:23.722Z",
+  "generatedAt": "2026-12-04T08:40:26.245Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -717,18 +763,24 @@
       "outputTokens": 8846,
       "requests": 3,
       "costUsd": 0.011708
+    },
+    "2026-12-04": {
+      "inputTokens": 10612,
+      "outputTokens": 8497,
+      "requests": 3,
+      "costUsd": 0.012319
     }
   },
   "lastRun": {
-    "inputTokens": 5465,
-    "outputTokens": 8846,
+    "inputTokens": 10612,
+    "outputTokens": 8497,
     "requests": 3,
-    "costUsd": 0.011708
+    "costUsd": 0.012319
   },
   "totalUsage": {
-    "inputTokens": 63395,
-    "outputTokens": 65684,
-    "requests": 39,
-    "costUsd": 0.091499
+    "inputTokens": 74007,
+    "outputTokens": 74181,
+    "requests": 42,
+    "costUsd": 0.103818
   }
 }

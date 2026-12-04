@@ -1,0 +1,515 @@
+{
+  "newFiles": [
+    {
+      "filename": "Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0,
+      "changes": 82,
+      "patch": "diff --git a/Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md b/Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md\nnew file mode 100644\nindex 0000000..bc9dc7f\n--- /dev/null\n+++ b/Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md\n@@ -0,0 +1,82 @@\n+---\n+layout: Conceptual\n+title: Exchange Multi-Geo | Microsoft Learn\n+canonicalUrl: https://learn.microsoft.com/en-us/exchange/multi-geo-location/multi-geo-capabilities-in-exchange-online\n+Manager: deniseb\n+ms.subservice: multi-tenant\n+ms.devlang: powershell\n+ROBOTS: INDEX,FOLLOW\n+breadcrumb_path: /exchange/breadcrumb/toc.json\n+recommendations: true\n+uhfHeaderId: MSDocsHeader-Exchange\n+feedback_system: None\n+feedback_product_url: ''\n+ms.reviewer: adwood\n+ms.date: 2023-06-20T00:00:00.0000000Z\n+ms.author: chrisda\n+author: chrisda\n+ms.topic: article\n+ms.service: microsoft-365-enterprise\n+ms.custom: seo-marvel-apr2020\n+ms.localizationpriority: medium\n+description: Learn about multi-geo capabilities in Exchange Online, such as feature limitations and mailbox placement.\n+locale: en-us\n+document_id: 673f2593-e857-d763-b788-d0600589dfb1\n+document_version_independent_id: ead37ead-80fc-3242-d70c-b77a5331e260\n+original_content_git_url: https://github.com/MicrosoftDocs/OfficeDocs-Exchange-pr/blob/live/Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md\n+site_name: Docs\n+depot_name: office.OfficeDocs-Exchange\n+page_type: conceptual\n+toc_rel: ../onlinetoc/toc.json\n+pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.OfficeDocs-Exchange/{branchName}{pdfName}\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: multi-geo-location/multi-geo-capabilities-in-exchange-online\n+moniker_range_name: \n+monikers: []\n+item_type: Content\n+source_path: Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md\n+cmProducts:\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea\n+spProducts:\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df\n+platformId: 58a5e959-bdda-411a-2d81-92bfde962605\n+---\n+\n+# Exchange Multi-Geo | Microsoft Learn\n+\n+In a multi-geo environment, you can select the location of Exchange Online mailbox content (data at rest) on a per-user basis.\r\n+\r\n+You can place mailboxes in satellite geo locations by:\r\n+\r\n+- Creating a new Exchange Online mailbox directly in a satellite geo location.\r\n+- Moving an existing Exchange Online mailbox to a satellite geo location by changing the user's preferred data location.\r\n+- Onboarding a mailbox from an on-premises Exchange organization directly into a satellite geo location.\r\n+\r\n+Note\r\n+\r\n+This feature doesn't guarantee email routing through a dedicated geo-specific region (data in transit).\r\n+\r\n+## Mailbox placement and moves\r\n+\r\n+After Microsoft completes the prerequisite multi-geo configuration steps, Exchange Online will honor the **PreferredDataLocation** attribute on user objects in Microsoft Entra ID.\r\n+\r\n+Exchange Online synchronizes the **PreferredDataLocation** property from Microsoft Entra ID into the **MailboxRegion** property in the Exchange Online directory service. The value of **MailboxRegion** determines the geo location where user mailboxes and any associated archive mailboxes are placed. It isn't possible to configure a user's primary mailbox and archive mailboxes to reside in different geo locations. Only one geo location per user object is allowed.\r\n+\r\n+- When **PreferredDataLocation** is configured on a user with an existing mailbox, the mailbox is put into a relocation queue and automatically moved to the specified geo location.\r\n+- When **PreferredDataLocation** is configured on a user without an existing mailbox, the mailbox is provisioned into the specified geo location when you provision the mailbox.\r\n+- When **PreferredDataLocation** isn't specified on a user, the mailbox is provisioned in the central geo location when you provision the mailbox.\r\n+- If the **PreferredDataLocation** code is incorrect (for example, a typo of NAN instead of NAM), the mailbox is provisioned in the central geo location.\r\n+\r\n+Note\r\n+\r\n+Multi-geo capabilities and Microsoft Teams regionally hosted meetings both use the **PreferredDataLocation** property on user objects to locate services. If you configure **PreferredDataLocation** values on user objects for regionally hosted meetings, the mailbox for those users will be automatically moved to the specified geo location after multi-geo is enabled on the Microsoft 365 tenant.\r\n+\r\n+## Feature limitations for multi-geo in Exchange Online\r\n+\r\n+- Outlook for Mac users may experience a temporary loss of access to their Online Archive folder while you move their mailbox to a new geo location. This condition occurs when the user's the primary and archive mailboxes are in different geo locations, because cross-geo mailbox moves may complete at different times.\r\n+- Users can't share *mailbox folders* across geo locations in Outlook on the web (formerly known as Outlook Web App or OWA). For example, a user in the European Union can't use Outlook on the web to open a shared folder in a mailbox that's located in the United States. However, Outlook on the Web users can open *other mailboxes* in different geo locations by using a separate browser window as described in [Open another person's mailbox in a separate browser window in Outlook Web App](https://support.office.com/article/A909AD30-E413-40B5-A487-0EA70B763081#__toc372210362).\r\n+\r\n+    **Note**: Cross-geo mailbox folder sharing is supported in Outlook on Windows.\r\n+- Public folders are supported in multi-geo organizations. However, the public folders must remain in the central geo location. You can't move public folders to satellite geo locations.\r\n+- In a multi-geo environment, cross-geo mailbox auditing isn't supported. For example, if a user is assigned permissions to access a shared mailbox in a different geo location, mailbox actions performed by that user aren't logged in the mailbox audit log of the shared mailbox. Exchange admin audit events are available for all locations via [Microsoft Purview](/en-us/microsoft-365/compliance/audit-solutions-overview) and the [Search-UnifiedAuditLog](/en-us/powershell/module/exchangepowershell/search-unifiedauditlog) cmdlet. For more information, see [Manage mailbox auditing](/en-us/microsoft-365/compliance/enable-mailbox-auditing).\n\\ No newline at end of file\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/multi-geo-location/multi-geo-capabilities-in-exchange-online",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:added:Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md",
+      "firstSeenAt": "2026-12-04T08:40:05.123Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Exchange Multi-Geo mailbox placement and limitations are documented",
+        "summary": "The new page explains per-user mailbox placement using PreferredDataLocation, how mailbox moves and provisioning work, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
+        "adminImpact": "Administrators can use this guidance to plan Multi-Geo configuration and mailbox placement while avoiding unsupported sharing and public-folder locations.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md",
+      "status": "added",
+      "additions": 103,
+      "deletions": 0,
+      "changes": 103,
+      "patch": "diff --git a/Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md b/Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md\nnew file mode 100644\nindex 0000000..09c959a\n--- /dev/null\n+++ b/Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md\n@@ -0,0 +1,103 @@\n+---\n+layout: Conceptual\n+title: Understand IP address geolocation in Exchange Online audit logs | Microsoft Learn\n+canonicalUrl: https://learn.microsoft.com/en-us/exchange/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit\n+Manager: jeffmeal\n+ms.subservice: ''\n+ms.devlang: powershell\n+ROBOTS: INDEX,FOLLOW\n+breadcrumb_path: /exchange/breadcrumb/toc.json\n+recommendations: true\n+uhfHeaderId: MSDocsHeader-Exchange\n+feedback_system: None\n+feedback_product_url: ''\n+description: Learn why private backend IP addresses in Exchange Online audit records can map to unexpected public geolocations and how Microsoft validates server region.\n+author: obulabsup\n+ms.author: obulab\n+ms.service: exchange-online\n+ms.date: 2026-11-20T00:00:00.0000000Z\n+ms.topic: concept-article\n+locale: en-us\n+document_id: f7c64f12-95ca-74c7-c9f2-9de9b3e00a25\n+document_version_independent_id: 219f7d6b-64fb-c301-d7af-af332d97dfd1\n+original_content_git_url: https://github.com/MicrosoftDocs/OfficeDocs-Exchange-pr/blob/live/Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md\n+site_name: Docs\n+depot_name: office.OfficeDocs-Exchange\n+page_type: conceptual\n+toc_rel: ../onlinetoc/toc.json\n+pdf_url_template: https://learn.microsoft.com/pdfstore/en-us/office.OfficeDocs-Exchange/{branchName}{pdfName}\n+feedback_help_link_type: ''\n+feedback_help_link_url: ''\n+asset_id: multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit\n+moniker_range_name: \n+monikers: []\n+item_type: Content\n+source_path: Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md\n+cmProducts:\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea\n+spProducts:\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df\n+platformId: c005ba26-9f29-ecad-9835-6d6bd78b4ce4\n+---\n+\n+# Understand IP address geolocation in Exchange Online audit logs | Microsoft Learn\n+\n+Exchange Online audit records may include a Microsoft-managed backend server’s private IP address. Microsoft treats these addresses as private and doesn't advertise them globally or register them for geolocation. So public IP geolocation services may report a location that differs from the server’s physical location.\r\n+\r\n+Note\r\n+\r\n+An unexpected IP location doesn't necessarily indicate that customer data was processed outside the customer's expected region.\r\n+\r\n+Microsoft’s internal tools can identify the backend server associated with an IP address and verify its physical region. Contact Microsoft Support if you need confirmation of a server’s location.\r\n+\r\n+## How Exchange Online infrastructure is organized\r\n+\r\n+Exchange Online infrastructure has two main parts.\r\n+\r\n+### Client connectivity and service entry points\r\n+\r\n+Customers connect through Microsoft-managed service endpoints. Geographically distributed infrastructure and routing provides access to Exchange Online.\r\n+\r\n+### Backend mailbox infrastructure\r\n+\r\n+Backend mailbox servers run in Microsoft datacenters in specific regions. Each server has network addresses assigned as part of Microsoft’s managed infrastructure. The backend addresses might differ from the public-facing addresses that customers use to connect.\r\n+\r\n+Exchange Online and related Microsoft 365 services use the backend mailbox servers for mailbox operations. For some operations, audit records capture the private IP address of the backend server involved.\r\n+\r\n+## How Microsoft validates backend server location\r\n+\r\n+Microsoft’s internal infrastructure inventory and network management tools provide authoritative records of backend server placement.\r\n+\r\n+The tools are used to:\r\n+\r\n+1. Map an IP address to its backend server.\r\n+2. Confirm the server’s physical region.\r\n+3. Check whether the server is part of the expected regional infrastructure.\r\n+\r\n+This information is more reliable to confirm server location than using third-party IP geolocation.\r\n+\r\n+Microsoft’s [EU Data Boundary](/en-us/privacy/eudb/eu-data-boundary-learn) commitments cover the storage and processing of in-scope customer data within the boundary, subject to documented exceptions and transfer scenarios. For information about when data transfers or network transit outside the EU Data Boundary may occur, see [Continuing data transfers that apply to all EU Data Boundary services](/en-us/privacy/eudb/eu-data-boundary-transfers-for-all-services).\r\n+\r\n+Exchange Online uses regional infrastructure and service routing. An IP location in an audit record is not definitive evidence of where customer data was processed.\r\n+\r\n+## What to do if an IP location is unexpected?\r\n+\r\n+If an audit record shows an IP address with an unexpected location, use the following steps:\r\n+\r\n+1. Find the IP address in the audit event.\r\n+2. Download the [Microsoft IP Range GeoLocation](https://www.microsoft.com/download/details.aspx?id=53601) dataset and check it for available public location information.\r\n+\r\n+    Important\r\n+\r\n+    - The dataset lists Microsoft IP address ranges with associated country, region, and city information.\r\n+    - The dataset is intended for geolocation providers, not customer network configuration.\r\n+    - The dataset doesn't authoritatively identify the physical location of every Exchange Online backend server. Don't use it as definitive evidence of where a mailbox operation was processed.\r\n+3. Contact Microsoft Support if you need to confirm the server’s region.\r\n+\r\n+    Include the following information when you contact Support:\r\n+\r\n+    - IP address shown in the audit record\r\n+    - Operation timestamp\r\n+    - Affected Microsoft 365 service\r\n+    - Audit event or correlation identifier, if available.\r\n+    - Expected region.\n\\ No newline at end of file\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:added:Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md",
+      "firstSeenAt": "2026-12-04T08:40:05.125Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "New guidance explains unexpected IP geolocations in audit logs",
+        "summary": "The documentation explains that audit records can contain private backend server IP addresses whose public geolocation may differ from the server’s physical region. Microsoft internal tools can verify the server location, and the Microsoft IP Range GeoLocation dataset provides available public location data.",
+        "adminImpact": "An unexpected IP location does not necessarily indicate processing outside the expected region. Administrators can use the documented checks and contact Microsoft Support for confirmation; no required action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "modifiedFiles": [
+    {
+      "filename": "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 5,
+      "changes": 12,
+      "patch": "diff --git a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md\nindex 52011ee..793ab17 100644\n--- a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md\n+++ b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md\n@@ -14,8 +14,8 @@ feedback_product_url: ''\n ms.localizationpriority: medium\n description: A list of links to topics for admins in Exchange Online related to clients an mobile access to mailboxes.\n ms.topic: article\n-author: AshaIyengar21\n-ms.author: serdars\n+author: Srividyavaranasi\n+ms.author: srvar\n ms.assetid: 4b2256d7-2250-40f4-b25f-4ac52c8c9647\n ms.reviewer: \n ms.collection:\n@@ -26,7 +26,7 @@ audience: ITPro\n ms.service: exchange-online\n f1.keywords:\n - NOCSH\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: a80276d6-f483-baee-7413-e8277a3e8daf\n document_version_independent_id: fd6334c9-5ea5-08f5-08bc-a7020be22328\n@@ -45,9 +45,11 @@ item_type: Content\n source_path: Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md\n cmProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d\n - https://authoring-docs-microsoft.poolparty.biz/devrel/3e34b70d-bca0-4369-a01b-71d1edfd427b\n spProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778\n - https://authoring-docs-microsoft.poolparty.biz/devrel/8ca32b3f-fa14-46df-b09a-9c4a591d6396\n platformId: 72fb0d12-35fd-9cee-e3ff-3c0707ed2824\n ---\n@@ -68,6 +70,6 @@ The following table contains links to topics that will help you learn about and\n | [MailTips in Exchange Online](mailtips/mailtips) | Learn about MailTips, the informative messages displayed to users while they're composing a message. |\r\n | [Add-ins for Outlook in Exchange Online](add-ins-for-outlook/add-ins-for-outlook) |  |\r\n | [Remote Connectivity Analyzer tests for Exchange Online](remote-connectivity-analyzer-tests) |  |\r\n-| [Client Access Rules in Exchange Online](client-access-rules/client-access-rules) | Learn how to use Client Access Rules to control connections to Exchange Online. |\r\n-| [Disable Basic authentication in Exchange Online](disable-basic-authentication-in-exchange-online) | Learn how to disable Basic auth connections to your Exchange Online mailboxes. |\r\n+| [Client Access Rules in Exchange Online](client-access-rules/client-access-rules) | [Client Access Rules in Exchange Online were retired](client-access-rules/client-access-rules) in September 2025 and are no longer supported. |\r\n+| [Disable Basic authentication in Exchange Online](disable-basic-authentication-in-exchange-online) | Learn about the [retirement of Basic authentication in Exchange Online](deprecation-of-basic-authentication-exchange-online) and the supported modern authentication alternatives. |\r\n | [Enable or disable modern authentication for Outlook in Exchange Online](enable-or-disable-modern-authentication-in-exchange-online) | Learn how to require Modern auth connections to your Exchange Online mailboxes. |\n\\ No newline at end of file\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md",
+      "firstSeenAt": "2026-12-04T08:40:05.047Z",
+      "englishSummary": {
+        "category": "Retirement",
+        "headline": "Exchange Online page identifies Client Access Rules and Basic authentication as retired",
+        "summary": "The page now states that Client Access Rules were retired in September 2025 and are unsupported. The Basic authentication link now directs administrators to retirement information and modern authentication alternatives.",
+        "adminImpact": "Administrators should consult the linked modern authentication guidance instead of relying on these retired capabilities.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 7,
+      "changes": 18,
+      "patch": "diff --git a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md\nindex 3b3f1ca..92d78c3 100644\n--- a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md\n+++ b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md\n@@ -13,8 +13,8 @@ feedback_system: None\n feedback_product_url: ''\n ms.localizationpriority: high\n ms.topic: how-to\n-author: AshaIyengar21\n-ms.author: serdars\n+author: Srividyavaranasi\n+ms.author: srvar\n ms.assetid: 58018196-f918-49cd-8238-56f57f38d662\n ms.reviewer: akprakash\n description: Admins can learn how to require Modern Auth or require Basic Auth for connections to Exchange Online by Outlook 2013 or later.\n@@ -35,7 +35,7 @@ ms.custom:\n - Adm_O365_FullSet\n - MiniMaven\n ms.service: exchange-online\n-ms.date: 2023-10-31T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: e3595c01-2eb7-a6e0-0424-12d7628fa25b\n document_version_independent_id: 2368964f-83cb-e16f-c04c-832361e18c63\n@@ -63,18 +63,18 @@ platformId: 6e685ea3-34fe-09db-a354-1f4a845d600c\n \n # Enable or disable modern authentication for Outlook in Exchange Online | Microsoft Learn\n \n-Modern authentication in Exchange Online enables authentication features like multifactor authentication (MFA), smart cards, certificate-based authentication (CBA), and non-Microsoft SAML identity providers. Modern authentication is based on the [Active Directory Authentication Library](/en-us/azure/active-directory/azuread-dev/active-directory-authentication-libraries) (ADAL) and OAuth 2.0.\r\n+Modern authentication in Exchange Online enables authentication features like multifactor authentication (MFA), smart cards, certificate-based authentication (CBA), and non-Microsoft SAML identity providers. Modern authentication uses OAuth 2.0. Microsoft recommends the [Microsoft Authentication Library (MSAL)](/en-us/entra/identity-platform/msal-migration) for applications that need to acquire authentication tokens.\r\n \r\n When you enable modern authentication in Exchange Online, Windows-based Outlook clients that support modern authentication (Outlook 2013 or later) use modern authentication to connect to Exchange Online mailboxes. For more information, see [How modern authentication works for Office client apps](/en-us/office365/enterprise/modern-auth-for-office-2013-and-2016).\r\n \r\n-When you disable modern authentication in Exchange Online, Windows-based Outlook clients that support modern authentication use basic authentication to connect to Exchange Online mailboxes. They don't use modern authentication.\r\n+Disabling modern authentication prevents affected Outlook for Windows clients from using modern authentication to connect to Exchange Online. Because [Basic authentication is no longer supported](deprecation-of-basic-authentication-exchange-online), these clients might be unable to connect.\r\n \r\n **Notes**:\r\n \r\n - Since August 2017, Modern authentication is enabled by default in Exchange Online, Microsoft Teams, and SharePoint.\r\n - Enabling or disabling modern authentication in Exchange Online as described in this article **only** affects modern authentication connections by Windows-based Outlook clients that support modern authentication (Outlook 2013 or later).\r\n - Enabling or disabling modern authentication in Exchange Online as described in this article **does not** affect other email clients that support modern authentication (for example, Outlook Mobile, Outlook for Mac 2016, and Exchange ActiveSync in iOS 11 or later). These other email clients **always** use modern authentication to sign in to Exchange Online mailboxes.\r\n-- Enabling or disabling modern authentication has no effect on IMAP or POP3 clients. However, you enabled *security defaults* in your organization, POP3 and IMAP4 are already disabled in Exchange Online. For more information, see [Security defaults in Microsoft Entra ID](/en-us/entra/fundamentals/security-defaults).\r\n+- Enabling or disabling modern authentication has no effect on IMAP or POP3 clients. However, if you've enabled *security defaults* in your organization, POP3 and IMAP4 are already disabled in Exchange Online. For more information, see [Security defaults in Microsoft Entra ID](/en-us/entra/fundamentals/security-defaults).\r\n - When you enable modern authentication in Exchange Online, Windows-based Outlook clients that support modern authentication are prompted to sign in again. Further, the Basic Auth sign in dialog box and the Modern Auth dialog box look very different. See the **Outlook and Basic Auth** section of the [Basic Auth and Exchange Online](https://techcommunity.microsoft.com/t5/exchange-team-blog/basic-auth-and-exchange-online-february-2020-update/ba-p/1191282) blog post for details.\r\n - A user with multiple accounts configured in their Outlook profile might receive an error when they try to connect to their mailbox. For more information, see [Outlook shows \"Disconnected\" after you enable modern authentication in Microsoft 365](/en-us/troubleshoot/outlook/authentication/outlook-shows-disconnected-after-enabling-modern-authentication)\r\n \r\n@@ -92,7 +92,11 @@ When you disable modern authentication in Exchange Online, Windows-based Outlook\n         ```\r\n \r\n         The previous command doesn't block or prevent Outlook 2013 or later clients from using basic authentication connections.\r\n-    - Run the following command to prevent modern authentication connections (force the use of basic authentication connections) to Exchange Online by Outlook 2013 or later clients:\r\n+    - To disable modern authentication for affected Outlook for Windows clients, run the following command:\r\n+\r\n+        Warning\r\n+\r\n+        Disabling modern authentication can prevent these clients from connecting because Basic authentication is no longer available.\r\n \r\n         ```PowerShell\r\n         Set-OrganizationConfig -OAuth2ClientProfileEnabled $false\r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md",
+      "firstSeenAt": "2026-12-04T08:40:05.053Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated guidance on disabling modern authentication",
+        "summary": "The article now identifies OAuth 2.0 and Microsoft Authentication Library guidance and states that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable.",
+        "adminImpact": "Review the updated warning before disabling modern authentication, as affected Outlook clients might lose connectivity.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "patch": "diff --git a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md\nindex 191ed85..227cc2e 100644\n--- a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md\n+++ b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md\n@@ -14,8 +14,8 @@ feedback_product_url: ''\n ms.localizationpriority: medium\n description: Exchange ActiveSync is a client protocol that lets you synchronize a mobile device with your mailbox.\n ms.topic: article\n-author: AshaIyengar21\n-ms.author: serdars\n+author: Srividyavaranasi\n+ms.author: srvar\n ms.assetid: ff7f0d3d-1b9d-4c49-b7fe-1ab5d2805b00\n ms.reviewer: \n ms.collection:\n@@ -25,7 +25,7 @@ audience: ITPro\n ms.service: exchange-online\n f1.keywords:\n - NOCSH\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: a2c70b4b-ef89-5bec-5b99-f573b29c037a\n document_version_independent_id: fd9d3d74-26ec-77db-82a3-913c7a021919\n@@ -43,13 +43,13 @@ monikers: []\n item_type: Content\n source_path: Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md\n cmProducts:\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/fcc3cd4a-59ea-47a2-9cc1-784142a5a25d\n - https://authoring-docs-microsoft.poolparty.biz/devrel/cf9b82c5-b6dc-45f3-b005-b1bc5fc03bea\n - https://authoring-docs-microsoft.poolparty.biz/devrel/390894b2-8646-4f7e-b8cd-2209156272a9\n-- https://authoring-docs-microsoft.poolparty.biz/devrel/0b654e73-5728-4af3-8c2e-17bfbf4c9f23\n spProducts:\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/d7a55faf-a992-4e27-aa3a-eadc9830e778\n - https://authoring-docs-microsoft.poolparty.biz/devrel/0c85d34e-bfd2-4466-957c-f0b61e9692df\n - https://authoring-docs-microsoft.poolparty.biz/devrel/12b23b77-ab37-4318-a036-4f6690586386\n-- https://authoring-docs-microsoft.poolparty.biz/devrel/11529658-843a-40bd-b2f8-5eed118be619\n platformId: 722ab0ab-21d4-55e7-2a13-063f986f2fd4\n ---\n \n@@ -89,7 +89,7 @@ You can perform the following Exchange ActiveSync tasks:\n \r\n - Enable and disable Exchange ActiveSync for users\r\n - Set policies such as minimum password length, device locking, and maximum failed password attempts\r\n-- Initiate a remote wipe to clear all data from a lost or stolen mobile phone\r\n+- Initiate a remote wipe to remove Exchange account data or, for supported clients and wipe operations, erase all data from a lost or stolen mobile device.\r\n - Run a variety of reports for viewing or exporting into a variety of formats\r\n - Control which types of mobile devices can synchronize with your organization through device access rules\r\n \r\n@@ -101,10 +101,10 @@ You can control which mobile devices can synchronize. You do this by monitoring\n \r\n In addition to the ability to configure security options for communications between the Exchange server and your mobile devices, Exchange ActiveSync offers the following features to enhance the security of mobile devices:\r\n \r\n-- **Remote wipe**: If a mobile device is lost, stolen, or otherwise compromised, you can issue a remote wipe command from the Exchange Server computer or from any web browser by using Outlook on the web (formerly known as Outlook Web App). This command erases all data from the mobile device.\r\n+- **Remote wipe**: If a mobile device is lost, stolen, or otherwise compromised, you can issue a remote wipe command from the Exchange Server computer or from any web browser by using Outlook on the web (formerly known as Outlook Web App). Depending on the mobile email client and wipe command, a remote wipe can erase all data from the device or remove only Exchange account data. For Outlook for iOS and Android, remote wipe removes Outlook data without erasing other device data.\r\n - **Device password policies**: Exchange ActiveSync lets you configure several options for device passwords. These options include the following:\r\n \r\n-    - **Minimum password length (characters)**: This option specifies the length of the password for the mobile device. The default length is 4 characters, but as many as 18 can be included.\r\n+    - **Minimum password length (characters)**: This option specifies the length of the password for the mobile device. The minimum password length can be set from 1 to 16 characters. The default is 4 characters.\r\n     - **Minimum number of character sets**: Use this text box to specify the complexity of the alphanumeric password and force users to use a number of different sets of characters from among the following: lowercase letters, uppercase letters, symbols, and numbers.\r\n     - **Require alphanumeric password**: This option determines password strength. You can enforce the usage of a character or symbol in the password in addition to numbers.\r\n     - **Inactivity time (seconds)**: This option determines how long the mobile device must be inactive before the user is prompted for a password to unlock the mobile device.\r\n@@ -118,4 +118,4 @@ In addition to the ability to configure security options for communications betw\n \r\n Important\r\n \r\n-Although the Exchange ActiveSync protocol provides support for the different features listed above, it is up to the mobile device operating system and manufacturers (OEMs) to build support for these features in their mobile operating system and email apps (default or third-party). Not all EAS features listed above are supported by third-party mobile devices such as iOS and Android. Microsoft has no control over which EAS features are supported by these third-party mobile device manufacturers. Contact the manufactures directly for help with EAS features on third-party mobile devices.\n\\ No newline at end of file\n+Although the Exchange ActiveSync protocol provides support for the different features listed above, it is up to the mobile device operating system and manufacturers (OEMs) to build support for these features in their mobile operating system and email apps (default or third-party). Not all EAS features listed above are supported by third-party mobile devices such as iOS and Android. Microsoft has no control over which EAS features are supported by these third-party mobile device manufacturers. Contact the manufacturers directly for help with EAS features on third-party mobile devices.\n\\ No newline at end of file\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md",
+      "firstSeenAt": "2026-12-04T08:40:05.058Z",
+      "englishSummary": {
+        "category": "Feature update",
+        "headline": "Exchange ActiveSync documentation updates password limits and remote-wipe behavior",
+        "summary": "The documented mobile-device password range is now 1–16 characters, with a default of 4. Remote wipe outcomes now depend on the mobile client and wipe command, ranging from removing Exchange account data to erasing all device data.",
+        "adminImpact": "Administrators should account for these limits and client-dependent wipe outcomes when managing mobile-device policies and incidents.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "patch": "diff --git a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md\nindex bbd5296..cc5d0ea 100644\n--- a/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md\n+++ b/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md\n@@ -14,14 +14,14 @@ feedback_product_url: ''\n ms.localizationpriority: medium\n description: How to classify and/or protect messages when using Outlook for iOS and Android.\n ms.topic: article\n-author: AshaIyengar21\n-ms.author: serdars\n+author: Srividyavaranasi\n+ms.author: srvar\n ms.reviewer: smithre4\n audience: ITPro\n ms.service: exchange-online\n f1.keywords:\n - NOCSH\n-ms.date: 2019-09-10T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: 4a2a05a7-4cff-8198-b6f8-1f068b3b1d51\n document_version_independent_id: 549cd4fb-c9b9-d590-d85f-f6a0b5ee864e\n@@ -72,7 +72,7 @@ Likewise, Outlook for iOS and Android does not perform decryption of received me\n \r\n ## Deploying sensitivity Labeling with Outlook for iOS and Android\r\n \r\n-For information about how to create and define sensitivity labels, as well as, publishing a label policy, see [Create and configure sensitivity labels and their policies](/en-us/purview/create-sensitivity-labels). If you are new to sensitivity labels, you might also find it useful to review [Get started with sensitivity labels](/en-us/purview/get-started-with-sensitivity-labels) for information about licensing, permissions, deployment strategies, and a list of common scenarios that support sensitivity labels.\r\n+For information about how to create and define sensitivity labels, as well as publish a label policy, see [Create and configure sensitivity labels and their policies](/en-us/purview/create-sensitivity-labels). If you are new to sensitivity labels, you might also find it useful to review [Get started with sensitivity labels](/en-us/purview/get-started-with-sensitivity-labels) for information about licensing, permissions, deployment strategies, and a list of common scenarios that support sensitivity labels.\r\n \r\n Important\r\n \r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md",
+      "firstSeenAt": "2026-12-04T08:40:05.064Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated sensitivity-labeling documentation for Outlook mobile",
+        "summary": "The page’s metadata was updated, and wording around creating, defining, and publishing sensitivity-label policies was revised.",
+        "adminImpact": "Administrators should use the updated guidance and linked Purview documentation when configuring sensitivity labels.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 5,
+      "changes": 8,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md\nindex 41ea299..67a537d 100644\n--- a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md\n+++ b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md\n@@ -23,7 +23,7 @@ f1.keywords:\n ms.collection: exchange-online\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2023-10-20T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n locale: en-us\n document_id: 5aad5fa1-e273-5717-5b2d-f2d5dba94baf\n document_version_independent_id: c5f6185f-734d-01d8-8b53-7738ff69ec91\n@@ -53,12 +53,10 @@ platformId: 5cc8417b-2ac9-f816-e3cf-a41442cc99a3\n \n # Change a connector that Microsoft 365 or Office 365 is using for mail flow | Microsoft Learn\n \n-To change settings for a connector, perform the following procedures:\r\n+To change settings for a connector, follow these steps:\r\n \r\n-Select the connector you want to edit and then click the **Edit** icon, as shown in the following two screenshots for New EAC and Classic EAC, respectively.\r\n+In the Exchange admin center, go to **Mail flow** &gt; **Connectors**, and select the **Edit** icon on the connector you want to edit.\r\n \r\n ![Screenshot that shows the screen on which the connector settings can be edited.](../../exchangeonline/media/connector-editing-screen-new-eac.png)\r\n \r\n-![Screenshot that shows a connector selected and the edit (pencil) icon highlighted.](../../exchangeonline/media/9654b36f-40d2-4791-ae5c-ce3afd9bb683.png)\r\n-\r\n The connector wizard opens, and you can make changes to the existing connector settings. While you change the connector settings, Microsoft 365 or Office 365 continues to use the existing connector settings for mail flow. When you save changes to the connector, Microsoft 365 or Office 365 starts using the new settings.\n\\ No newline at end of file\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md",
+      "firstSeenAt": "2026-12-04T08:40:05.069Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Connector editing steps now include the Exchange admin center path",
+        "summary": "The documentation now directs administrators to **Mail flow > Connectors** and select the **Edit** icon. Wording and supporting screenshot content were also revised.",
+        "adminImpact": "Administrators have clearer navigation instructions when editing connectors; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md\nindex df9c2a8..5508484 100644\n--- a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md\n+++ b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md\n@@ -25,7 +25,7 @@ ms.custom:\n ms.collection: exchange-online\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: b285591c-809d-16f4-bf04-f0eed48a508c\n document_version_independent_id: 86ad8ac9-3bf6-0e6c-64f3-db5b5d51af96\n@@ -59,7 +59,7 @@ Find your mail flow scenario to see if you need to create a connector for your c\n \r\n | Scenario | Description | Connector required? | Connector settings |\r\n | --- | --- | --- | --- |\r\n-| You have licenses for the Built-in security add-on for on-premises mailboxes. | You have your own on-premises email servers, and you built-in security features in the cloud for your on-premises mailboxes (and you have no cloud mailboxes).  For more information, see [Built-in security add-on for on-premises mailboxes](/en-us/exchange/standalone-eop/standalone-eop) and [How connectors work with my on-premises email servers](use-connectors-to-configure-mail-flow#how-connectors-work-with-my-on-premises-email-servers). | Yes | **Connector for incoming email:**<br>- **From**: Your on-premises email server<br>- **To**: Office 365<br><br>**Connector for outgoing email**: <br>- **From**: Office 365<br>- **To**: Your on-premises mail server |\r\n+| You have licenses for the Built-in security add-on for on-premises mailboxes. | You have your own on-premises email servers, and you use built-in security features in the cloud for your on-premises mailboxes (and you have no cloud mailboxes).  For more information, see [Built-in security add-on for on-premises mailboxes](/en-us/exchange/standalone-eop/standalone-eop) and [How connectors work with my on-premises email servers](use-connectors-to-configure-mail-flow#how-connectors-work-with-my-on-premises-email-servers). | Yes | **Connector for incoming email:**<br>- **From**: Your on-premises email server<br>- **To**: Office 365<br><br>**Connector for outgoing email**: <br>- **From**: Office 365<br>- **To**: Your on-premises mail server |\r\n | Some of your mailboxes are on your on-premises email servers, and some are in Exchange Online. | Before you manually configure connectors, check whether an Exchange hybrid deployment better meets your business needs.  For details, see [I have my own email servers](use-connectors-to-configure-mail-flow#i-have-my-own-email-servers) and [Exchange Server Hybrid Deployments](../../exchange-hybrid). | Yes | **Connector for incoming email:**<br>- **From**: Your on-premises email server<br>- **To**: Office 365<br><br>**Connector for outgoing email:**<br>- **From**: Office 365<br>- **To**: Your on-premises email server |\r\n | All of your mailboxes are in Exchange Online, but you need to send email from sources in your on-premises organization. | You don't have your own email servers, but you need to send email from non-mailboxes: printers, fax machines, apps, or other devices.  For details, see [SMTP relay: Configure a connector to relay email from your device or application through Microsoft 365 or Office 365](../how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365#smtp-relay-configure-a-connector-to-relay-email-from-your-device-or-application-through-microsoft-365-or-office-365) | Optional | **Only one connector for incoming email:**<br>- **From**: Your organization's email server<br>- **To**: Office 365 |\r\n | You frequently exchange sensitive information with business partners, and you want to apply security restrictions. | You want to use Transport Layer Security (TLS) to encrypt sensitive information or you want to limit the source (IP addresses) for email from the partner domain.  For details, see [Set up connectors for secure mail flow with a partner organization](set-up-connectors-for-secure-mail-flow-with-a-partner). | Optional | **Connector for incoming email:**<br>- **From**: Partner organization<br>- **To**: Office 365<br><br>**Connector for outgoing email:**<br>- **From**: Office 365<br>- **To**: Partner organization |\r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md",
+      "firstSeenAt": "2026-12-04T08:40:05.075Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Clarified built-in security wording",
+        "summary": "The connector guidance now says organizations use built-in security features in the cloud for on-premises mailboxes, rather than saying they built those features. The page date was also updated.",
+        "adminImpact": "This clarifies the scenario described in the guidance; no administrator action is stated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 8,
+      "changes": 10,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md\nindex 00382c3..ae9c58f 100644\n--- a/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md\n+++ b/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md\n@@ -23,7 +23,7 @@ f1.keywords:\n ms.collection: exchange-online\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2023-10-20T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n locale: en-us\n document_id: 65292125-8420-d51d-6d57-e94fce889194\n document_version_independent_id: c6f76c5d-b065-6c83-3993-8e81bdc1eb7d\n@@ -57,13 +57,7 @@ Review these connector examples to help you decide whether you want to apply sec\n \r\n ## Create a partner organization connector\r\n \r\n-**For New EAC**:\r\n-\r\n-For information on this procedure, see the [For New EAC](set-up-connectors-to-secure-mail-sent-from-partner-organization#for-new-eac)\r\n-\r\n-**For Classic EAC**:\r\n-\r\n-From the new EAC portal, navigate to the Classic EAC portal by selecting **Classic Exchange admin center**. Then, choose **mail flow &gt; connectors**.\r\n+In the Exchange admin center (EAC), go to **Mail flow &gt; Connectors**. For more information on the procedure, see [For New EAC](set-up-connectors-to-secure-mail-sent-from-partner-organization#for-new-eac).\r\n \r\n To start the wizard, click **+**. To create a connector for emails you receive from a partner organization, use the options depicted in the following screenshot:\r\n \r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md",
+      "firstSeenAt": "2026-12-04T08:40:05.080Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Connector setup instructions are streamlined",
+        "summary": "The article now directs administrators to EAC > Mail flow > Connectors and links to the New EAC procedure. Separate New EAC and Classic EAC navigation instructions were removed.",
+        "adminImpact": "No administrator action is required; follow the consolidated EAC navigation when using the article.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md b/Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md\nindex e5730e6..ef37311 100644\n--- a/Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md\n+++ b/Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md\n@@ -452,7 +452,7 @@ XML file example:\n To create a large mailbox migration batch, administratros need to use `New-MigrationBatch` with `-XMLData` parameter.\r\n \r\n ```powershell\r\n-New-MigrationBatch -SourceEndpoint RemoteMoveEndpoint -Name $batchName -CSVData $([System.IO.File]::ReadAllBytes(\".\\users.csv\")) -XMLData $([System.IO.File]::ReadAllBytes(\".\\userMapping.xml\")) -TargetDeliveryDomain \"contoso.onmicrosoft.com\" -AutoStart\r\n+New-MigrationBatch -SourceEndpoint RemoteMoveEndpoint -Name $batchName -CSVData $([System.IO.File]::ReadAllBytes(\".\\users.csv\")) -XMLData $([System.IO.File]::ReadAllBytes(\".\\userMapping.xml\")) -TargetDeliveryDomain \"contoso.mail.onmicrosoft.com\" -AutoStart\r\n ```\r\n \r\n Important\r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md",
+      "firstSeenAt": "2026-12-04T08:40:05.087Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Updated migration command example",
+        "summary": "The documented New-MigrationBatch example now uses `contoso.mail.onmicrosoft.com` instead of `contoso.onmicrosoft.com` as the target delivery domain.",
+        "adminImpact": "Administrators using this example should use the updated target delivery domain value.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "patch": "diff --git a/Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md b/Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md\nindex 3bad173..4ca1e76 100644\n--- a/Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md\n+++ b/Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md\n@@ -1,6 +1,6 @@\n ---\n layout: Conceptual\n-title: Mail flow insights in the new EAC in Exchange Online | Microsoft Learn\n+title: Mail flow insights in the new Exchange admin center in Exchange Online | Microsoft Learn\n canonicalUrl: https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-insights/mail-flow-insights\n Manager: serdars\n ms.subservice: exo-mail-flow\n@@ -22,7 +22,7 @@ ms.localizationpriority: medium\n ms.assetid: \n description: Admins can learn how to use the mail flow insights dashboard in the new Exchange admin center to find and fix mail flow related issues.\n ms.custom: \n-ms.date: 2020-07-30T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n locale: en-us\n document_id: fb4dc60f-f04e-9c34-9d49-1a909283b368\n document_version_independent_id: 2a2ff855-fe63-f1fc-e137-3367acdbd128\n@@ -41,12 +41,14 @@ item_type: Content\n source_path: Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md\n cmProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026\n+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/68e4b2d8-b70c-4019-b49a-d1f8881e2aea\n spProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c\n+- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/67b2ba1a-6f74-4044-a48a-f0f8ad076b8f\n platformId: 1b6cbafb-9416-c0f0-26ae-d3b800f3b267\n ---\n \n-# Mail flow insights in the new EAC in Exchange Online | Microsoft Learn\n+# Mail flow insights in the new Exchange admin center in Exchange Online | Microsoft Learn\n \n Admins can use the insights dashboard in the new Exchange admin center (new EAC) to discover issues with mail flow and take corrective action. If an item appears in the mail flow insights dashboard, you need to investigate and likely fix the issue.\r\n \r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-insights/mail-flow-insights",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md",
+      "firstSeenAt": "2026-12-04T08:40:05.093Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Mail flow insights page title and metadata updated",
+        "summary": "The page now spells out “Exchange admin center” instead of “EAC” in its title and heading. Its publication date and documentation taxonomy links were also updated.",
+        "adminImpact": "No administrator action is indicated.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "patch": "diff --git a/Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md b/Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md\nindex abb0c39..42131ca 100644\n--- a/Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md\n+++ b/Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md\n@@ -21,7 +21,7 @@ ms.service: exchange-online\n ms.localizationpriority: medium\n ms.assetid: \n description: Admins can learn how to use the Non-delivery details report in the new Exchange admin center to monitor the most frequently encountered error codes in non-delivery reports (also known as NDRs or bounce messages) from senders in your organization.\n-ms.date: 2020-07-30T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n locale: en-us\n document_id: 5526e3d5-9f9f-9f90-f86d-5fa1fb693fe9\n document_version_independent_id: cfd1722f-cdb8-d5bb-732f-3b538eada9af\n@@ -87,8 +87,8 @@ For more advanced filters that you can also save and use later, click **Filter**\n \r\n     To remove a clause, click **Remove**![Remove icon.](../../exchangeonline/media/modern-eac-remove-icon.png)\r\n \r\n-    When you're finished, click **Save**. The new filter is automatically loaded, and the results are changed based on the filter. This is the same result as clicking **Filter** and selecting the customer filter from the list.\r\n+    When you're finished, click **Save**. The new filter is automatically loaded, and the results are changed based on the filter. This is the same result as clicking **Filter** and selecting the custom filter from the list.\r\n \r\n-    To unload a existing filter (return to the default list), click **Filter**![Active filter icon.](../../exchangeonline/media/modern-eac-filter-active-icon.png) and select **Clear all filters**.\r\n+    To unload an existing filter (return to the default list), click **Filter**![Active filter icon.](../../exchangeonline/media/modern-eac-filter-active-icon.png) and select **Clear all filters**.\r\n \r\n Click **Export** to export the displayed results to a .csv file.\n\\ No newline at end of file\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-reports/mfr-non-delivery-details-report",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md",
+      "firstSeenAt": "2026-12-04T08:40:05.104Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Non-delivery report filter instructions updated",
+        "summary": "The page date was updated, “customer filter” was corrected to “custom filter,” and grammar in the existing-filter instruction was fixed.",
+        "adminImpact": "No administrator action is required; the filter guidance is clearer.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "changes": 5,
+      "patch": "diff --git a/Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md b/Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md\nindex 52c472c..1e18c96 100644\n--- a/Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md\n+++ b/Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md\n@@ -25,7 +25,7 @@ ms.collection:\n - M365-email-calendar\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2018-06-25T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: 1175d954-24d6-3bd7-b083-1a383ece1c5a\n document_version_independent_id: 0598b95d-18ad-7d48-8cc2-53d6e380366f\n@@ -55,7 +55,7 @@ platformId: f42d6463-ced8-6efe-40ec-2560aee886ff\n \n # Trace an email message in Exchange Online | Microsoft Learn\n \n-Sometimes an email message gets lost in transit, or it can take a lot longer than expected for delivery, and your users can wonder what happened. As an administrator, you can use the message trace feature to follow messages as they pass through your cloud email service. With message trace, you can determine whether a targeted email message was received, rejected, deferred, or delivered by the service. It also shows what events have occurred to the message before reaching its final status. Getting detailed information about a specific message lets you efficiently answer your user's questions, troubleshoot mail flow issues, validate policy changes, and alleviates the need to contact technical support for assistance.\r\n+Sometimes an email message gets lost in transit, or takes longer than expected for delivery, and your users can wonder what happened. As an administrator, you can use the message trace feature to follow messages as they pass through your cloud email service. With message trace, you can determine whether a targeted email message was received, rejected, deferred, or delivered by the service. It also shows what events have occurred to the message before reaching its final status. Getting detailed information about a specific message lets you efficiently answer your user's questions, troubleshoot mail flow issues, validate policy changes, and reduces the need to contact technical support for assistance.\r\n \r\n Tip\r\n \r\n@@ -63,7 +63,6 @@ For troubleshooting general issues and trends, use the **Reports** page in the M\n \r\n The following topics describe how to run a message trace to narrow down your search criteria, how to view message trace results, and how to view details about a specific message:\r\n \r\n-- [Run a message trace in the classic EAC](run-a-message-trace-and-view-results)\r\n - [Message trace in the modern EAC](message-trace-modern-eac)\r\n \r\n Note\r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/trace-an-email-message",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md",
+      "firstSeenAt": "2026-12-04T08:40:05.109Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Message trace documentation refreshed",
+        "summary": "The article’s introductory wording was updated, and the link to run a message trace in the classic EAC was removed.",
+        "adminImpact": "No administrator action is required; message-trace guidance has been revised.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "diff --git a/Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md b/Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md\nindex 8b0ae7c..b2da2da 100644\n--- a/Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md\n+++ b/Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md\n@@ -25,7 +25,7 @@ ms.collection:\n - M365-email-calendar\n audience: ITPro\n ms.service: exchange-online\n-ms.date: 2024-06-24T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n locale: en-us\n document_id: 7a45470c-39ed-4c12-2ea9-bff5eef71a65\n document_version_independent_id: ca683bed-c6fc-12c1-bcf3-dda1b050d94c\n@@ -65,7 +65,7 @@ For mail flow related reports, see [Mail flow reports in the new Exchange admin\n \r\n ## Reports in the Microsoft Defender portal\r\n \r\n-In the Microsoft Defender portal at https://security.microsoft.com, go to **Reports** &gt; **Email & collaboration** &gt; **Email & collaboration reports**. Or, to go directly to the **Email & collaboration reports** page, use https://security.microsoft.com/emailandcollabreport\r\n+In the Microsoft Defender portal at https://security.microsoft.com, go to **Reports** &gt; **Email & collaboration** &gt; **Email & collaboration reports**. Or, to go directly to the **Email & collaboration reports** page, use https://security.microsoft.com/emailandcollabreport.\r\n \r\n You need appropriate permissions to use the Microsoft Defender portal (for example, Security Administrator). For details, see [Permissions in the Microsoft Defender portal](/en-us/defender-office-365/mdo-portal-permissions).\r\n \r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/monitoring/use-mail-protection-reports",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md",
+      "firstSeenAt": "2026-12-04T08:40:05.115Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Email protection reports documentation refreshed",
+        "summary": "The article date was updated, and a period was added to the navigation text. The portal path and direct URL remain unchanged.",
+        "adminImpact": "No administrator action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "patch": "diff --git a/Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md b/Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md\nindex fc16cf4..9a65f29 100644\n--- a/Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md\n+++ b/Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md\n@@ -29,7 +29,7 @@ ms.collection:\n - M365-email-calendar\n - MiniMaven\n ms.service: exchange-online\n-ms.date: 2018-11-15T00:00:00.0000000Z\n+ms.date: 2026-12-02T00:00:00.0000000Z\n locale: en-us\n document_id: 707d2c66-f9d8-7ac2-55c8-1ccfbe966bf6\n document_version_independent_id: 3dc90f07-c2bb-9f37-82c2-a713f0b8f27c\n@@ -65,7 +65,6 @@ For more information, see these topics:\n \r\n - [Trace an email message](trace-an-email-message/trace-an-email-message)\r\n - [Message trace in the modern Exchange admin center](trace-an-email-message/message-trace-modern-eac)\r\n-- [Run a message trace and view the results in the Exchange admin center](trace-an-email-message/run-a-message-trace-and-view-results)\r\n \r\n Note\r\n \r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/monitoring/what-happened-to-delivery-reports-in-office-365",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md",
+      "firstSeenAt": "2026-12-04T08:40:05.121Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Delivery reports article metadata and link updated",
+        "summary": "The article’s last-updated date changed to December 2, 2026, and its message trace link was removed.",
+        "adminImpact": "No administrator action is indicated; review the updated page if you use that guidance.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "filename": "Exchange/ExchangeOnline/reference/bifurcation.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "patch": "diff --git a/Exchange/ExchangeOnline/reference/bifurcation.md b/Exchange/ExchangeOnline/reference/bifurcation.md\nindex 6c2b837..cf30755 100644\n--- a/Exchange/ExchangeOnline/reference/bifurcation.md\n+++ b/Exchange/ExchangeOnline/reference/bifurcation.md\n@@ -25,7 +25,7 @@ f1.keywords:\n ms.custom: \n ms.service: exchange-online\n ms.localizationpriority: high\n-ms.date: 2022-10-03T00:00:00.0000000Z\n+ms.date: 2026-12-03T00:00:00.0000000Z\n locale: en-us\n document_id: 3d15f63d-152f-04bb-127d-cc994338fff9\n document_version_independent_id: 3893f783-9474-1a59-b976-2b14144501b8\n@@ -44,9 +44,11 @@ item_type: Content\n source_path: Exchange/ExchangeOnline/reference/bifurcation.md\n cmProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/390894b2-8646-4f7e-b8cd-2209156272a9\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/e93f3d5f-c77d-4365-a7fb-c9f2234416c7\n - https://authoring-docs-microsoft.poolparty.biz/devrel/1ae5c491-970a-4062-8301-6336e69f9026\n spProducts:\n - https://authoring-docs-microsoft.poolparty.biz/devrel/12b23b77-ab37-4318-a036-4f6690586386\n+- https://authoring-docs-microsoft.poolparty.biz/devrel/62e8d07a-cc62-4934-b30b-e168a571e51d\n - https://authoring-docs-microsoft.poolparty.biz/devrel/f2c3e52e-3667-4e8a-bf11-20b9eaccdc8c\n platformId: c6567e62-1fc2-b1f4-bc47-4137b557c4cd\n ---\n@@ -72,7 +74,7 @@ Bifurcation enables customization of the message based on the recipient. Specifi\n - **When the message sender in MAIL FROM in the message envelope is updated**: For example, a message is sent to a user and a distribution group. In such a case, if the group has been configured to not report non-delivery reports (NDRs), the message needs to be bifurcated since the copy sent to the group will have the envelope sender (**MAIL FROM:**) set to **&lt;&gt;** (the null reverse path) to suppress NDRs.\r\n - When auto-response messages [for example, delivery status notifications (DSNs), out of office (OOF) messages, and recall reports] need to be suppressed.\r\n - When alternative recipients are expanded.\r\n-- **When a \"Resent-From:\" header field is added to the message header**. Resent header fields are informational header fields that can be used to determine whether a message has been forwarded by a user. Resent header fields make the message appear to the recipient in such a way that it was sent directly by the original sender. The recipient can view the message header to discover who forwarded the message. Resent header fields are defined in section 3.6.6 of RFC 5322.\r\n+- **When a \"Resent-From:\" header field is added to the message header**. Resent header fields indicate that a message has been resent or reintroduced into the transport system by a user. Resent header fields preserve the original message fields while providing information about the user who resent the message. The recipient can view the message header to discover who forwarded the message. Resent header fields are defined in section 3.6.6 of RFC 5322.\r\n - When the expansion history of the group needs to be transmitted.\r\n \r\n ### Routing\r\n",
+      "baseCommitSha": "b26f896dbf72e07720d4e39cf481992157bb5a39",
+      "commitSha": "219f608215e452512c224eb62ce8669160f1835a",
+      "commitMessage": "Mirror Learn: 17 changed, 2 added",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-03 12:59:14 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/reference/bifurcation.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/reference/bifurcation",
+      "eventId": "exchange-docs:219f608215e452512c224eb62ce8669160f1835a:modified:Exchange/ExchangeOnline/reference/bifurcation.md",
+      "firstSeenAt": "2026-12-04T08:40:05.131Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "Bifurcation documentation clarifies Resent-From headers",
+        "summary": "The description now states that a Resent-From header indicates a message was resent or reintroduced into transport, while preserving original message fields and identifying the user who resent it.",
+        "adminImpact": "Administrators reviewing message headers have clearer guidance for interpreting resent messages; no action is required.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
+  "deletedFiles": [],
+  "messageCenterItems": [],
+  "summary": {
+    "totalCommits": 1,
+    "totalFiles": 16,
+    "authors": [
+      "github-actions[bot]"
+    ]
+  },
+  "englishSummary": {
+    "overview": "Today's report includes 2 new, 14 updated, and 0 removed Exchange Online documentation files across 5 documentation areas.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Exchange Online",
+        "summary": "The new page explains per-user mailbox placement using PreferredDataLocation, how mailbox moves and provisioning work, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders. The documentation explains that audit records can contain private backend server IP addresses whose public geolocation may differ from the server’s physical region. Microsoft internal tools can verify the server location, and the Microsoft IP Range GeoLocation dataset provides available public location data. The description now states that a Resent-From header indicates a message was resent or reintroduced into transport, while preserving original message fields a",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/multi-geo-location/multi-geo-capabilities-in-exchange-online.md",
+          "Exchange/ExchangeOnline/multi-geo-location/understanding-ip-address-geolocation-exchange-online-audit.md",
+          "Exchange/ExchangeOnline/reference/bifurcation.md"
+        ]
+      },
+      {
+        "category": "Retirement",
+        "title": "Clients and mobile",
+        "summary": "The page now states that Client Access Rules were retired in September 2025 and are unsupported. The Basic authentication link now directs administrators to retirement information and modern authentication alternatives. The article now identifies OAuth 2.0 and Microsoft Authentication Library guidance and states that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable. The documented mobile-device password range is now 1–16 characters, with a default of 4. Remote wipe outcomes now depend on the mobile client and wipe command, ranging from removing Exchange account data to erasing all device data. The pag",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online.md",
+          "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online.md",
+          "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync.md",
+          "Exchange/ExchangeOnline/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Mail flow",
+        "summary": "The documentation now directs administrators to **Mail flow > Connectors** and select the **Edit** icon. Wording and supporting screenshot content were also revised. The connector guidance now says organizations use built-in security features in the cloud for on-premises mailboxes, rather than saying they built those features. The page date was also updated. The article now directs administrators to EAC > Mail flow > Connectors and links to the New EAC procedure. Separate New EAC and Classic EAC navigation instructions were removed.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/change-connector-used-by-M365-O365-for-mail-flow.md",
+          "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/do-i-need-to-create-a-connector.md",
+          "Exchange/ExchangeOnline/mail-flow-best-practices/use-connectors-to-configure-mail-flow/security-restrictions-examples-to-apply-mail-sent-from-partner-organization.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Mailbox migration",
+        "summary": "The documented New-MigrationBatch example now uses `contoso.mail.onmicrosoft.com` instead of `contoso.onmicrosoft.com` as the target delivery domain.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/mailbox-migration/large-mailbox-migration-from-onpremises-xml-mapping.md"
+        ]
+      },
+      {
+        "category": "Doc update",
+        "title": "Monitoring and reports",
+        "summary": "The page now spells out “Exchange admin center” instead of “EAC” in its title and heading. Its publication date and documentation taxonomy links were also updated. The page date was updated, “customer filter” was corrected to “custom filter,” and grammar in the existing-filter instruction was fixed. The article’s introductory wording was updated, and the link to run a message trace in the classic EAC was removed. The article date was updated, and a period was added to the navigation text. The portal path and direct URL remain unchanged. The article’s last-updated date changed to December 2, 2026, and its message trace link was removed.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/monitoring/mail-flow-insights/mail-flow-insights.md",
+          "Exchange/ExchangeOnline/monitoring/mail-flow-reports/mfr-non-delivery-details-report.md",
+          "Exchange/ExchangeOnline/monitoring/trace-an-email-message/trace-an-email-message.md",
+          "Exchange/ExchangeOnline/monitoring/use-mail-protection-reports.md",
+          "Exchange/ExchangeOnline/monitoring/what-happened-to-delivery-reports-in-office-365.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Exchange Online",
+        "detail": "The new page explains per-user mailbox placement using PreferredDataLocation, how mailbox moves and provisioning work, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders. The documentation explains that audit records can contain private backend server IP addresses whose public geolocation may differ from the server’s physical region. Microsoft internal tools can verify the server location, and the Microsoft IP Range GeoLocation dataset provides available public location data. The description now states that a Resent-From header indicates a message was resent or reintroduced into transport, while preserving original message fields a"
+      },
+      {
+        "category": "Retirement",
+        "headline": "Clients and mobile",
+        "detail": "The page now states that Client Access Rules were retired in September 2025 and are unsupported. The Basic authentication link now directs administrators to retirement information and modern authentication alternatives. The article now identifies OAuth 2.0 and Microsoft Authentication Library guidance and states that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable. The documented mobile-device password range is now 1–16 characters, with a default of 4. Remote wipe outcomes now depend on the mobile client and wipe command, ranging from removing Exchange account data to erasing all device data. The pag"
+      },
+      {
+        "category": "Doc update",
+        "headline": "Mail flow",
+        "detail": "The documentation now directs administrators to **Mail flow > Connectors** and select the **Edit** icon. Wording and supporting screenshot content were also revised. The connector guidance now says organizations use built-in security features in the cloud for on-premises mailboxes, rather than saying they built those features. The page date was also updated. The article now directs administrators to EAC > Mail flow > Connectors and links to the New EAC procedure. Separate New EAC and Classic EAC navigation instructions were removed."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Mailbox migration",
+        "detail": "The documented New-MigrationBatch example now uses `contoso.mail.onmicrosoft.com` instead of `contoso.onmicrosoft.com` as the target delivery domain."
+      },
+      {
+        "category": "Doc update",
+        "headline": "Monitoring and reports",
+        "detail": "The page now spells out “Exchange admin center” instead of “EAC” in its title and heading. Its publication date and documentation taxonomy links were also updated. The page date was updated, “customer filter” was corrected to “custom filter,” and grammar in the existing-filter instruction was fixed. The article’s introductory wording was updated, and the link to run a message trace in the classic EAC was removed. The article date was updated, and a period was added to the navigation text. The portal path and direct URL remain unchanged. The article’s last-updated date changed to December 2, 2026, and its message trace link was removed."
+      }
+    ],
+    "generatedBy": "fallback"
+  }
+}
