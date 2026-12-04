@@ -337,49 +337,49 @@
       }
     },
     "2026-12-04": {
-      "headline": "Exchange Multi-Geo guidance highlights mailbox placement and cross-geo sharing limits",
-      "overview": "The period’s most consequential updates are administrator guidance for Exchange Multi-Geo, audit-log IP geolocation, and authentication decisions. The remaining changes are largely navigation, terminology, metadata, and existing-example refinements, with mobile-device policy documentation also gaining more precise limits and behavior.",
-      "adminImpact": "Administrators planning Multi-Geo deployments should review mailbox-placement and unsupported-scenario guidance. Teams investigating audit records should not treat an unexpected public IP geolocation as proof of processing outside the expected region. Authentication and mobile-device administrators should also review the updated warnings and documented limits before changing policies or handling incidents.",
+      "headline": "EWS retirement warnings, OAuth requirements, and new Multi-Geo guidance reshape admin planning",
+      "overview": "The day was dominated by documentation maintenance, but several updates carry operational weight. Remote Connectivity Analyzer guidance now warns that EWS tests may disappear as retirement progresses, while directing supported integrations to Microsoft Graph and documenting MAPI over HTTP instead of RPC over HTTP. Separate authentication guidance reinforces OAuth 2.0 requirements for POP3 and IMAP4. New Exchange Multi-Geo and audit-log geolocation pages add planning and troubleshooting detail; most remaining edits concern wording, navigation, metadata, or examples.",
+      "adminImpact": "Review EWS-dependent applications and migrate supported integrations to Microsoft Graph. Confirm that POP3 and IMAP4 clients use OAuth 2.0, and avoid disabling modern authentication without checking Outlook client connectivity. Do not rely on retired Client Access Rules. Use the new Multi-Geo guidance when planning mailbox placement and interpret unexpected audit-log IP locations carefully before treating them as evidence of processing in another region.",
       "keyChanges": [
         {
-          "title": "Multi-Geo guidance now documents mailbox placement and limitations",
-          "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, mailbox provisioning and moves, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders. Administrators can use it to plan placement while avoiding unsupported locations and sharing scenarios.",
-          "product": "Exchange Online",
-          "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
+          "title": "EWS connectivity guidance now points administrators toward Graph and MAPI over HTTP",
+          "detail": "The updated Remote Connectivity Analyzer page warns that EWS functionality and related connectivity tests may become unavailable as EWS retirement progresses. It directs supported application integrations to Microsoft Graph, documents MAPI over HTTP for Outlook connectivity, and states that RPC over HTTP is no longer supported.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-remote-connectivity-analyzer-tests-20"
         },
         {
-          "title": "Audit-log IP geography now includes a backend-server explanation",
-          "detail": "The new guidance explains that audit records can contain private backend server IP addresses whose public geolocation differs from the server’s physical region. Microsoft internal tools can verify server location, while the Microsoft IP Range GeoLocation dataset provides available public location data; administrators can contact Microsoft Support for confirmation.",
-          "product": "Exchange Online",
-          "sourceId": "doc-2026-12-04-understand-ip-address-geolocation-in-exchange-online-audit-logs-02"
-        },
-        {
-          "title": "Client Access Rules are explicitly identified as retired and unsupported",
-          "detail": "The Clients and Mobile page now states that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link now points to retirement information and modern authentication alternatives.",
+          "title": "Client Access Rules are now documented as retired and unsupported",
+          "detail": "The Exchange Online clients guidance now states that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link points administrators to retirement information and modern authentication alternatives.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
         },
         {
-          "title": "Disabling modern authentication may disconnect affected Outlook clients",
-          "detail": "The guidance identifies OAuth 2.0 and Microsoft Authentication Library material and warns that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable. Administrators should review this warning before disabling the setting.",
+          "title": "POP3 and IMAP4 guidance requires OAuth 2.0 instead of Basic authentication",
+          "detail": "The updated guidance states that POP3 and IMAP4 applications must support OAuth 2.0 because Basic authentication is no longer supported. Outlook users are directed to use an Exchange account connection rather than POP or IMAP.",
           "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-04-enable-or-disable-modern-authentication-for-outlook-in-exchange-online-04"
+          "sourceId": "doc-2026-12-04-pop3-and-imap4-19"
         },
         {
-          "title": "Exchange ActiveSync guidance specifies password and remote-wipe behavior",
-          "detail": "The documented mobile-device password range is now 1–16 characters, with a default of 4. Remote-wipe results depend on the mobile client and wipe command, ranging from removing Exchange account data to erasing all device data.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-04-exchange-activesync-05"
+          "title": "New Exchange Multi-Geo guidance documents placement and cross-geo limitations",
+          "detail": "The new page explains per-user mailbox placement through PreferredDataLocation, mailbox provisioning and moves, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
+        },
+        {
+          "title": "New audit-log guidance explains why IP geolocation can be misleading",
+          "detail": "The new article explains that audit records can contain private backend server IP addresses whose public geolocation differs from the server’s physical region. It documents Microsoft verification tools, the public IP Range GeoLocation dataset, and Support as routes for confirmation.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-04-understand-ip-address-geolocation-in-exchange-online-audit-logs-02"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-04T08:40:26.245Z",
+      "generatedAt": "2026-12-04T22:05:48.114Z",
       "usage": {
-        "inputTokens": 2873,
-        "outputTokens": 3391,
-        "costUsd": 0.004644
+        "inputTokens": 4017,
+        "outputTokens": 2220,
+        "costUsd": 0.003467
       }
     }
   },
@@ -545,49 +545,49 @@
       }
     },
     "2026-11-30": {
-      "headline": "Client Access Rules retirement sharpens Exchange Online’s modern-authentication guidance",
-      "overview": "Most of the week’s entries were navigation, terminology, or example corrections, but several updates have direct planning value. Microsoft Learn now explicitly records the September 2025 retirement and unsupported status of Client Access Rules, warns about Outlook connectivity when modern authentication is disabled, clarifies dynamic distribution group timing, adds Exchange Multi-Geo planning guidance, and recommends Outlook’s built-in suspicious-email reporting.",
-      "adminImpact": "Review procedures that still reference Client Access Rules or Basic authentication, and assess the Outlook connectivity warning before changing modern-authentication settings. Allow for dynamic distribution group processing windows, incorporate Multi-Geo limitations into mailbox-placement designs, and evaluate whether suspicious-email reporting should transition from add-ins to the built-in Report button.",
+      "headline": "EWS retirement guidance, OAuth-only mail clients, and Multi-Geo limits sharpen Exchange planning",
+      "overview": "Current Exchange guidance is tightening around connectivity and lifecycle risk: the Remote Connectivity Analyzer page warns that EWS functionality and related tests may become unavailable as retirement progresses, directs supported integrations to Microsoft Graph, and identifies MAPI over HTTP—not RPC over HTTP—as the Outlook connectivity path. POP3/IMAP4 guidance now requires OAuth 2.0, while Client Access Rules are recorded as retired in September 2025. A new Multi-Geo reference and revised dynamic distribution group timing guidance add planning constraints; most other edits refine navigation, terminology, links, or examples.",
+      "adminImpact": "Inventory EWS, POP3/IMAP4, and legacy Outlook dependencies; migrate supported EWS integrations to Microsoft Graph, use MAPI over HTTP, and ensure clients support OAuth 2.0. Stop relying on Client Access Rules, and account for dynamic distribution group processing windows and Multi-Geo placement and sharing limits in operational plans.",
       "keyChanges": [
         {
+          "title": "EWS retirement guidance shifts supported integrations to Graph and Outlook to MAPI over HTTP",
+          "detail": "The Remote Connectivity Analyzer page now warns that EWS functionality and related tests may become unavailable as retirement progresses. It directs supported application integrations to Microsoft Graph, documents MAPI over HTTP for Exchange Online Outlook connectivity, and says RPC over HTTP is no longer supported.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-remote-connectivity-analyzer-tests-20"
+        },
+        {
+          "title": "POP3 and IMAP4 guidance now requires OAuth 2.0",
+          "detail": "The page states that POP3/IMAP4 applications must support OAuth 2.0 because Basic authentication is no longer supported. Outlook users are directed to use an Exchange account connection instead of POP or IMAP.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-pop3-and-imap4-19"
+        },
+        {
           "title": "Client Access Rules are documented as retired and unsupported",
-          "detail": "The Clients And Mobile guidance now states that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link now points to retirement information and modern-authentication alternatives, so procedures relying on those capabilities should be reviewed.",
+          "detail": "The Clients and Mobile guidance now records Client Access Rules as retired in September 2025. Its Basic authentication link now points to retirement information and modern authentication alternatives.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
         },
         {
-          "title": "Disabling modern authentication can break Outlook for Windows connectivity",
-          "detail": "The Outlook in Exchange Online article now identifies OAuth 2.0 and Microsoft Authentication Library guidance and warns that disabling modern authentication can prevent affected Outlook for Windows clients from connecting because Basic authentication is unavailable. Review this warning before making that setting change.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-04-enable-or-disable-modern-authentication-for-outlook-in-exchange-online-04"
-        },
-        {
-          "title": "Dynamic distribution group processing windows are now explicit",
-          "detail": "DDGs with 5,000 or fewer members populate or recalculate immediately, while larger groups can take up to two hours for initial population or recalculation. Membership lists refresh at least every 24 hours, and mail flow rules use the same list, so recipient and rule evaluations should account for those windows.",
+          "title": "Dynamic distribution group guidance quantifies immediate and delayed membership refresh",
+          "detail": "DDGs with 5,000 or fewer members populate or recalculate immediately; larger groups can take up to two hours for initial population or recalculation. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
           "product": "Recipients",
           "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         },
         {
-          "title": "New Exchange Multi-Geo guidance details mailbox-placement limits",
-          "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, along with provisioning and mailbox moves. It also identifies limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders for planning purposes.",
+          "title": "Exchange Multi-Geo guidance maps mailbox placement and unsupported cross-geo scenarios",
+          "detail": "The new page documents per-user mailbox placement through PreferredDataLocation and explains provisioning and mailbox moves. It also identifies limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
           "product": "Exchange Online",
           "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
-        },
-        {
-          "title": "EOP guidance favors Outlook’s built-in suspicious-email reporting",
-          "detail": "Best-practices guidance now recommends the built-in Report button in supported Outlook clients and tells organizations using the Report Message or Report Phishing add-ins to plan a transition. Review current reporting workflows against that guidance.",
-          "product": "EOP",
-          "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-04T08:40:26.245Z",
+      "generatedAt": "2026-12-04T22:05:48.114Z",
       "usage": {
-        "inputTokens": 3785,
-        "outputTokens": 2953,
-        "costUsd": 0.004301
+        "inputTokens": 4919,
+        "outputTokens": 4290,
+        "costUsd": 0.006132
       }
     }
   },
@@ -639,54 +639,54 @@
       }
     },
     "2026-12": {
-      "headline": "Retired Client Access Rules and new Multi-Geo guidance sharpen Exchange Online planning",
-      "overview": "December’s most consequential updates clarify the unsupported status of Client Access Rules, warn about Outlook connectivity when modern authentication is disabled, and add planning guidance for Exchange Multi-Geo. Administrators also get clearer timing for large dynamic distribution groups and a recommendation to move suspicious-email reporting toward Outlook’s built-in Report button. The remaining changes were mainly navigation, terminology, metadata, and example corrections.",
-      "adminImpact": "Review procedures that still reference Client Access Rules or Basic authentication, and assess the Outlook connectivity risk before disabling modern authentication. Use the Multi-Geo limitations and dynamic distribution group processing windows in service planning, and evaluate whether reporting add-ins should transition to Outlook’s built-in reporting capability.",
+      "headline": "EWS retirement, OAuth 2.0 mail clients, and Multi-Geo limits reshape Exchange planning",
+      "overview": "December’s consequential Exchange guidance tightens the legacy-client path: EWS functionality and related connectivity tests may become unavailable as retirement progresses, supported integrations should move to Microsoft Graph, Outlook connectivity guidance now points to MAPI over HTTP, and POP3/IMAP4 guidance requires OAuth 2.0. A new Exchange Multi-Geo reference documents mailbox-placement and sharing constraints, while dynamic distribution group guidance sets a two-hour window for larger groups. Most remaining edits involved navigation, metadata, terminology, links, or examples.",
+      "adminImpact": "Prioritize an inventory of EWS, POP3, and IMAP4 dependencies. Migrate supported EWS integrations to Microsoft Graph, use MAPI over HTTP for Exchange Online Outlook connectivity, and move POP3/IMAP4 clients from Basic authentication to OAuth 2.0 or Exchange connections. For Multi-Geo, plan mailbox placement with PreferredDataLocation and account for the documented routing, archive, folder-sharing, and public-folder limitations. Allow up to two hours for large dynamic distribution group calculations and account for the 24-hour membership refresh window.",
       "keyChanges": [
         {
-          "title": "Client Access Rules are explicitly documented as retired and unsupported",
-          "detail": "The Clients and mobile guidance now records that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link points administrators to retirement information and modern authentication alternatives.",
+          "title": "EWS retirement guidance redirects integrations to Graph and Outlook to MAPI",
+          "detail": "The Remote Connectivity Analyzer guidance warns that EWS functionality and related connectivity tests may become unavailable as EWS retirement progresses. Supported application integrations are directed to Microsoft Graph; Outlook connectivity guidance documents MAPI over HTTP and states that RPC over HTTP is no longer supported. Administrators should review EWS dependencies and use the documented replacement paths.",
           "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
+          "sourceId": "doc-2026-12-04-remote-connectivity-analyzer-tests-20"
         },
         {
-          "title": "Disabling modern authentication can prevent affected Outlook clients from connecting",
-          "detail": "The guidance identifies OAuth 2.0 and Microsoft Authentication Library resources and warns that affected Outlook for Windows clients may be unable to connect when modern authentication is disabled because Basic authentication is unavailable.",
+          "title": "POP3 and IMAP4 guidance now requires OAuth 2.0-capable applications",
+          "detail": "The updated guidance states that POP3 and IMAP4 applications must support OAuth 2.0 and that Basic authentication is no longer supported. Outlook users are directed to use an Exchange account connection instead of POP or IMAP.",
           "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-04-enable-or-disable-modern-authentication-for-outlook-in-exchange-online-04"
+          "sourceId": "doc-2026-12-04-pop3-and-imap4-19"
         },
         {
-          "title": "New Multi-Geo guidance details mailbox placement and service limitations",
-          "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, mailbox provisioning and moves, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
+          "title": "Exchange Multi-Geo guidance defines placement and cross-geo limitations",
+          "detail": "The new reference explains per-user mailbox placement through PreferredDataLocation, along with mailbox provisioning and moves. It also documents limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
           "product": "Exchange Online",
           "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
         },
         {
-          "title": "Large dynamic distribution groups may take two hours to recalculate",
-          "detail": "The updated guidance says groups with 5,000 or fewer members are populated or recalculated immediately, while larger groups can take up to two hours for initial population or recalculation. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
+          "title": "Large dynamic distribution groups can take two hours to recalculate",
+          "detail": "Dynamic distribution groups with 5,000 or fewer members are populated or recalculated immediately. For larger groups, initial population or recalculation can take up to two hours; membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
           "product": "Recipients",
           "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         },
         {
-          "title": "Exchange Online guidance favors Outlook’s built-in suspicious-email reporting",
-          "detail": "The EOP best-practices page now recommends the built-in Report button in supported Outlook clients and advises organizations using the Report Message or Report Phishing add-ins to plan a transition.",
-          "product": "EOP",
-          "sourceId": "doc-2026-12-03-best-practices-for-configuring-eop-01"
+          "title": "Client Access Rules are documented as retired and unsupported",
+          "detail": "The client guidance now states that Client Access Rules were retired in September 2025 and are unsupported. Its Basic authentication link points administrators to retirement information and modern authentication alternatives.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-04-clients-and-mobile-in-exchange-online-03"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-04T08:40:26.245Z",
+      "generatedAt": "2026-12-04T22:05:48.114Z",
       "usage": {
-        "inputTokens": 3954,
-        "outputTokens": 2153,
-        "costUsd": 0.003374
+        "inputTokens": 5136,
+        "outputTokens": 3827,
+        "costUsd": 0.00562
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-04T08:40:26.245Z",
+  "generatedAt": "2026-12-04T22:05:48.114Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -765,22 +765,22 @@
       "costUsd": 0.011708
     },
     "2026-12-04": {
-      "inputTokens": 10612,
-      "outputTokens": 8497,
-      "requests": 3,
-      "costUsd": 0.012319
+      "inputTokens": 24684,
+      "outputTokens": 18834,
+      "requests": 6,
+      "costUsd": 0.027538
     }
   },
   "lastRun": {
-    "inputTokens": 10612,
-    "outputTokens": 8497,
+    "inputTokens": 14072,
+    "outputTokens": 10337,
     "requests": 3,
-    "costUsd": 0.012319
+    "costUsd": 0.015219
   },
   "totalUsage": {
-    "inputTokens": 74007,
-    "outputTokens": 74181,
-    "requests": 42,
-    "costUsd": 0.103818
+    "inputTokens": 88079,
+    "outputTokens": 84518,
+    "requests": 45,
+    "costUsd": 0.119037
   }
 }
