@@ -403,6 +403,34 @@
         "outputTokens": 812,
         "costUsd": 0.001178
       }
+    },
+    "2026-12-09": {
+      "headline": "Outlook Mobile adds calendar quick actions and relevance controls in January",
+      "overview": "Microsoft announced two Outlook Mobile user-experience updates for January 2027: long-press actions for calendar events and a choice between Most Relevant and Most Recent search results.",
+      "adminImpact": "No administrator action or compliance changes are required for either rollout, according to the Message Center notices.",
+      "keyChanges": [
+        {
+          "title": "Calendar events gain long-press quick actions",
+          "detail": "Outlook Mobile will let users edit, duplicate, RSVP to, and manage calendar events through a long-press on the calendar grid. The rollout is planned globally, including GCC regions, in January 2027.",
+          "product": "Exchange Online",
+          "sourceId": "MC1585917"
+        },
+        {
+          "title": "Mobile search adds relevance and recency choices",
+          "detail": "Outlook Mobile search will allow users to select either Most Relevant or Most Recent results. The worldwide rollout is planned from early to mid-January 2027.",
+          "product": "Exchange Online",
+          "sourceId": "MC1585914"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-10T08:56:24.417Z",
+      "usage": {
+        "inputTokens": 1109,
+        "outputTokens": 512,
+        "costUsd": 0.000836
+      }
     }
   },
   "weeks": {
@@ -613,25 +641,37 @@
       }
     },
     "2026-12-07": {
-      "headline": "OwaMailboxPolicy will block MSIX files by default starting January 2027",
-      "overview": "Starting in January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default through OwaMailboxPolicy to enhance security.",
-      "adminImpact": "Organizations that use or allow these file types should whitelist them in OwaMailboxPolicy before the rollout. No action is needed for organizations that do not use them.",
+      "headline": "Outlook web and new Windows Outlook will block MSIX file types by default",
+      "overview": "The major administrator-impacting change is a January 2027 security update to OwaMailboxPolicy: Outlook on the web and new Outlook for Windows will block .msix and .msixbundle files by default. Organizations that rely on those file types should whitelist them before rollout. Outlook Mobile will also gain calendar quick actions and selectable search ordering in January, with no stated admin or compliance changes.",
+      "adminImpact": "Identify any workflows that depend on .msix or .msixbundle files and whitelist those types before the January 2027 rollout. No administrator action is stated for the two Outlook Mobile enhancements, and no compliance changes are indicated.",
       "keyChanges": [
         {
-          "title": "Default blocked file types expand to MSIX formats",
-          "detail": "Microsoft will add .msix and .msixbundle to the file types blocked by default in OwaMailboxPolicy for Outlook on the web and new Outlook for Windows starting January 2027.",
+          "title": "OwaMailboxPolicy will block .msix and .msixbundle by default",
+          "detail": "Starting January 2027, Outlook on the web and new Outlook for Windows will add .msix and .msixbundle to the file types blocked by default in OwaMailboxPolicy to enhance security. Organizations using these file types should whitelist them before rollout; no action is needed otherwise.",
           "product": "Exchange Online",
           "sourceId": "MC1488841"
+        },
+        {
+          "title": "Outlook Mobile adds long-press calendar quick actions",
+          "detail": "Rolling out globally and in GCC regions in January 2027, Outlook Mobile will let users long-press the calendar grid to edit, duplicate, RSVP to, and manage calendar events. No administrator action or compliance change is stated.",
+          "product": "Exchange Online",
+          "sourceId": "MC1585917"
+        },
+        {
+          "title": "Outlook Mobile search adds relevance and recency choices",
+          "detail": "Worldwide rollout from early to mid-January 2027 will add a search option in Outlook Mobile for choosing Most Relevant or Most Recent results. No administrator action or compliance concern is indicated.",
+          "product": "Exchange Online",
+          "sourceId": "MC1585914"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-08T20:39:58.381Z",
+      "generatedAt": "2026-12-10T08:56:24.417Z",
       "usage": {
-        "inputTokens": 829,
-        "outputTokens": 694,
-        "costUsd": 0.000999
+        "inputTokens": 1038,
+        "outputTokens": 1194,
+        "costUsd": 0.00164
       }
     }
   },
@@ -683,54 +723,54 @@
       }
     },
     "2026-12": {
-      "headline": "Outlook will block MSIX file types by default starting January 2027",
-      "overview": "December’s most consequential administrator-facing change is a January 2027 security default: Outlook on the web and new Outlook for Windows will block .msix and .msixbundle through OwaMailboxPolicy unless organizations whitelist them. Updated connectivity guidance tightens the lifecycle message around EWS, Basic-auth POP3/IMAP4, and RPC over HTTP, while a new Multi-Geo reference and revised dynamic distribution group timing guidance add concrete planning constraints. Most remaining entries refine EAC navigation, examples, links, wording, or metadata; one page also records Client Access Rules as retired in September 2025 and unsupported.",
-      "adminImpact": "Check whether .msix or .msixbundle files are used or allowed; whitelist them before the January rollout if necessary, otherwise no action is required. Inventory EWS integrations and move supported applications to Microsoft Graph, use MAPI over HTTP for Exchange Online Outlook connectivity, and ensure POP3/IMAP4 clients support OAuth 2.0 or move users to Exchange connections. Treat Client Access Rules as unsupported, and account for Multi-Geo limitations and dynamic distribution group processing and refresh windows in operational plans.",
+      "headline": "January MSIX blocking, EWS retirement guidance, and OAuth-only POP3/IMAP4 reshape Exchange planning",
+      "overview": "The period’s strongest operational signal is a January 2027 security default: Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Connectivity guidance warns that EWS functionality and related tests may become unavailable as retirement progresses, directs supported integrations to Microsoft Graph, and identifies MAPI over HTTP—not RPC over HTTP—for Exchange Online Outlook connectivity. POP3/IMAP4 guidance now requires OAuth 2.0 and says Basic authentication is no longer supported. The client guidance also records Client Access Rules as retired in September 2025. A new Multi-Geo reference and clarified dynamic distribution group timing add planning constraints; most other updates are wording, navigation, metadata, and example maintenance.",
+      "adminImpact": "Audit workflows that use .msix or .msixbundle and whitelist those file types before the January 2027 rollout if required. Inventory EWS-dependent applications, migrate supported integrations to Microsoft Graph, and use MAPI over HTTP for Exchange Online Outlook connectivity. Review POP3/IMAP4 clients and move Basic-auth applications to OAuth 2.0-capable clients or Exchange connections. Do not rely on retired Client Access Rules. Plan dynamic distribution group operations around immediate processing at 5,000 members or fewer, up to two hours for larger groups, and at least 24-hour membership refreshes. Use the Multi-Geo guidance when planning mailbox placement and account for its routing, archive, sharing, and public-folder limitations.",
       "keyChanges": [
         {
-          "title": "January 2027 default blocking for MSIX files",
-          "detail": "Starting in January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations that use these file types should whitelist them before rollout; no action is needed otherwise.",
+          "title": "MSIX and MSIXBundle become blocked by default in January",
+          "detail": "Starting January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations that use these file types should whitelist them before rollout; no action is stated otherwise.",
           "product": "Exchange Online",
           "sourceId": "MC1488841"
         },
         {
-          "title": "EWS retirement and Outlook connectivity guidance sharpened",
-          "detail": "The updated Remote Connectivity Analyzer page warns that EWS functionality and related connectivity tests may become unavailable as EWS retirement progresses. It directs supported application integrations to Microsoft Graph, identifies MAPI over HTTP for Outlook connectivity, and states that RPC over HTTP is no longer supported.",
+          "title": "EWS connectivity guidance now directs supported integrations to Graph",
+          "detail": "The updated Remote Connectivity Analyzer guidance warns that EWS functionality and related connectivity tests may become unavailable as EWS retirement progresses. It directs supported application integrations to Microsoft Graph, documents MAPI over HTTP for Outlook connectivity, and states that RPC over HTTP is no longer supported.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-04-remote-connectivity-analyzer-tests-20"
         },
         {
           "title": "POP3 and IMAP4 guidance now requires OAuth 2.0",
-          "detail": "Updated guidance states that POP3 and IMAP4 applications must support OAuth 2.0 and that Basic authentication is no longer supported. Outlook users are directed to use an Exchange account connection instead of POP or IMAP.",
+          "detail": "The updated guidance states that POP3 and IMAP4 applications must support OAuth 2.0 and that Basic authentication is no longer supported. Outlook users are directed to use an Exchange account connection instead of POP or IMAP.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-04-pop3-and-imap4-19"
         },
         {
-          "title": "Exchange Multi-Geo planning constraints documented",
+          "title": "Dynamic distribution groups get explicit processing windows",
+          "detail": "Groups with 5,000 or fewer members populate or recalculate immediately. For larger groups, initial population or recalculation can take up to two hours. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
+        },
+        {
+          "title": "A new Multi-Geo reference details placement and limitations",
           "detail": "The new Exchange Multi-Geo page explains per-user mailbox placement through PreferredDataLocation, mailbox moves and provisioning, and limitations involving email routing, Outlook for Mac archives, cross-geo folder sharing, and public folders.",
           "product": "Exchange Online",
           "sourceId": "doc-2026-12-04-exchange-multi-geo-01"
-        },
-        {
-          "title": "Updated guidance sets dynamic distribution group timing",
-          "detail": "The revised guidance states that dynamic distribution groups with 5,000 or fewer members are populated or recalculated immediately, while larger groups can take up to two hours. Membership lists refresh at least every 24 hours, and mail flow rules use the same list.",
-          "product": "Recipients",
-          "sourceId": "doc-2026-12-03-modern-dynamic-distribution-groups-in-exchange-online-06"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-08T20:39:58.381Z",
+      "generatedAt": "2026-12-10T08:56:24.417Z",
       "usage": {
-        "inputTokens": 5359,
-        "outputTokens": 3810,
-        "costUsd": 0.005644
+        "inputTokens": 5621,
+        "outputTokens": 6748,
+        "costUsd": 0.009222
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-08T20:39:58.381Z",
+  "generatedAt": "2026-12-10T08:56:24.417Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -819,18 +859,24 @@
       "outputTokens": 5316,
       "requests": 3,
       "costUsd": 0.007821
+    },
+    "2026-12-10": {
+      "inputTokens": 7768,
+      "outputTokens": 8454,
+      "requests": 3,
+      "costUsd": 0.011698
     }
   },
   "lastRun": {
-    "inputTokens": 7207,
-    "outputTokens": 5316,
+    "inputTokens": 7768,
+    "outputTokens": 8454,
     "requests": 3,
-    "costUsd": 0.007821
+    "costUsd": 0.011698
   },
   "totalUsage": {
-    "inputTokens": 95286,
-    "outputTokens": 89834,
-    "requests": 48,
-    "costUsd": 0.126858
+    "inputTokens": 103054,
+    "outputTokens": 98288,
+    "requests": 51,
+    "costUsd": 0.138556
   }
 }
