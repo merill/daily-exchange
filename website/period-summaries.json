@@ -433,49 +433,49 @@
       }
     },
     "2026-12-15": {
-      "headline": "Client Access Rules retirement and 30-day licensing guidance headline Exchange Online updates",
-      "overview": "Most of the 456 entries were updates to existing Learn pages: there were no new or removed items and no Message Center notices. The meaningful administrator-facing revisions cover the retirement status of Client Access Rules, Microsoft 365 Backup and mailbox licensing guidance, a three-rule EOP procedure for China, license-specific archive capacity, and a revised EAC-based IMAP migration workflow; many remaining edits were metadata or presentation maintenance.",
-      "adminImpact": "Administrators should replace Client Access Rules with Microsoft Entra Conditional Access where still used, review Microsoft 365 Backup coverage and the 30-day license-reassignment window, apply the third China mail-flow rule when that EOP scenario applies, and use the revised archive and IMAP procedures. The supplied evidence indicates no broad tenant-wide action from the metadata-only edits.",
+      "headline": "Cross-tenant Free/Busy, MailTips, and sharing require Cross-Tenant Access Policy",
+      "overview": "On 15 December, the feed contained 456 updates, no new or removed items, and one Message Center major update. Most supplied documentation edits were metadata or wording maintenance, but the EWS deadline, Client Access Rules retirement, China mail-flow procedure, and migration guidance changes have direct planning or configuration implications.",
+      "adminImpact": "Treat cross-tenant EWS work as time-sensitive: Microsoft required migration to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to preserve the affected features, while hybrid and on-premises scenarios are excluded. Replace Client Access Rules with Microsoft Entra Conditional Access, and apply the revised IMAP, China mail-flow, and archive-capacity guidance where applicable.",
       "keyChanges": [
         {
-          "title": "Exchange Online guidance records Client Access Rules as retired",
-          "detail": "The Client Access Rules page now states that the capability was retired in September 2025 and is no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs.",
+          "title": "EWS deprecation sets a cross-tenant migration requirement",
+          "detail": "Microsoft’s major-update notice says EWS deprecation began October 1, 2026, affecting cross-tenant Free/Busy, MailTips, and Calendar Sharing. Maintaining those features requires migration to Microsoft 365 Cross-Tenant Access Policy; the stated deadline was early December 2026. Hybrid and on-premises scenarios are excluded.",
+          "product": "Exchange Online",
+          "sourceId": "MC1446796"
+        },
+        {
+          "title": "Client Access Rules guidance records the September 2025 retirement",
+          "detail": "The article now states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs, so remaining Client Access Rules controls should be replaced.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-140"
         },
         {
-          "title": "Backup guidance adds restore-point and 30-day licensing detail",
-          "detail": "The Exchange Online backup page now covers Microsoft 365 Backup for supported mailboxes and restoring modified or deleted items from restore points. It also says unlicensed regular mailboxes become immediately inaccessible, with reconnection possible if a license is reassigned within 30 days.",
-          "product": "Exchange Online",
-          "sourceId": "doc-2026-12-15-back-up-email-in-exchange-online-132"
-        },
-        {
-          "title": "China on-premises security setup now calls for three mail-flow rules",
-          "detail": "The EOP guidance changes the procedure from two to three on-premises Exchange mail-flow rules so cloud-identified spam reaches Junk Email folders. Connectivity-test instructions were also updated.",
+          "title": "China security add-on guidance increases the mail-flow rule count",
+          "detail": "The China-specific procedure now calls for three, rather than two, on-premises Exchange mail-flow rules so cloud-identified spam reaches Junk Email folders. The connectivity-test instructions were also updated.",
           "product": "EOP",
           "sourceId": "doc-2026-12-15-built-in-security-add-on-for-on-premises-mailboxes-in-china-85"
         },
         {
-          "title": "Archive guidance distinguishes 3 TB and 1.5 TB capacity limits",
-          "detail": "The large-mailbox migration article now says Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. Retention guidance now references MRM retention tags and policies.",
-          "product": "Migration",
-          "sourceId": "doc-2026-12-15-migrate-large-mailboxes-from-on-premises-exchange-to-microsoft-365-exchange-with-retention-polic-274"
-        },
-        {
-          "title": "IMAP migration instructions direct endpoint and batch setup through EAC",
-          "detail": "The IMAP migration page now directs administrators to use the Exchange admin center to create a migration endpoint and batch, prepare a required mailbox CSV, and follow the linked migration steps. The earlier Admin center preview guidance was removed.",
+          "title": "IMAP migration instructions now use EAC endpoints and batches",
+          "detail": "The migration article directs administrators to use the Exchange admin center to create the migration endpoint and batch, prepare a required mailbox CSV, and follow the linked migration steps. Earlier Admin center preview guidance was removed.",
           "product": "Migration",
           "sourceId": "doc-2026-12-15-what-you-need-to-know-about-migrating-your-imap-mailboxes-to-microsoft-365-or-office-365-294"
+        },
+        {
+          "title": "Archive guidance distinguishes 3 TB and 1.5 TB capacities",
+          "detail": "Large-mailbox migration guidance now states that Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. It also updates retention guidance to reference MRM retention tags and policies.",
+          "product": "Migration",
+          "sourceId": "doc-2026-12-15-migrate-large-mailboxes-from-on-premises-exchange-to-microsoft-365-exchange-with-retention-polic-274"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-15T02:48:38.510Z",
+      "generatedAt": "2026-12-15T20:33:24.465Z",
       "usage": {
-        "inputTokens": 6033,
-        "outputTokens": 6359,
-        "costUsd": 0.008837
+        "inputTokens": 6035,
+        "outputTokens": 5379,
+        "costUsd": 0.007662
       }
     }
   },
@@ -721,37 +721,37 @@
       }
     },
     "2026-12-14": {
-      "headline": "Client Access Rules’ retired status and EAC migration guidance lead Exchange changes",
-      "overview": "All 456 recorded items this week were updates, with no new or Message Center entries; many representative edits were metadata maintenance. The meaningful exceptions are operational: Microsoft now documents Client Access Rules as retired, redirects IMAP planning to an Exchange admin center endpoint-and-batch workflow, calls for a third rule in the China on-premises security-add-on procedure, spells out Microsoft 365 Backup and 30-day licensing behavior, and distinguishes 3 TB from 1.5 TB archive capacity by license.",
-      "adminImpact": "Replace Client Access Rules with Microsoft Entra Conditional Access. For the China add-on scenario, configure three on-premises mail-flow rules and use the revised connectivity test. Update IMAP runbooks to create the endpoint and batch in EAC, and review backup, licensing, and archive-capacity assumptions before migrations; reassign a license within 30 days when an unlicensed regular mailbox must remain accessible.",
+      "headline": "EWS deprecation sets early-December deadline for cross-tenant calendar features",
+      "overview": "This was primarily an administrator-guidance week: 456 records were updates, with no new or removed items. The consequential changes are the EWS migration deadline for cross-tenant Free/Busy, MailTips, and Calendar Sharing; the recorded retirement of Client Access Rules; and targeted migration, security-rule, and archive-capacity guidance.",
+      "adminImpact": "Administrators with cross-tenant dependencies should plan migration to Microsoft 365 Cross-Tenant Access Policy by early December 2026. Teams still using Client Access Rules need Microsoft Entra Conditional Access instead. Affected China on-premises deployments should update their rule set and connectivity test, while IMAP and large-mailbox projects should follow the revised procedures and license-based archive limits.",
       "keyChanges": [
         {
-          "title": "Client Access Rules guidance now records a September 2025 retirement",
-          "detail": "The Exchange Online page now states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs, so remaining CAR controls should be replaced.",
+          "title": "Cross-tenant Free/Busy, MailTips, and sharing face EWS cutoff",
+          "detail": "EWS deprecation starts October 1, 2026. Cross-tenant Free/Busy, MailTips, and Calendar Sharing require migration to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to remain available. Hybrid and on-premises scenarios are excluded.",
+          "product": "Exchange Online",
+          "sourceId": "MC1446796"
+        },
+        {
+          "title": "Client Access Rules guidance now records September 2025 retirement",
+          "detail": "The updated guidance states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access as the current access-control replacement.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-140"
         },
         {
-          "title": "IMAP migration guidance now uses EAC endpoint and batch creation",
-          "detail": "The page now directs administrators to use the Exchange admin center to create a migration endpoint and batch, prepare a required mailbox CSV, and follow linked migration steps. The previous Admin center preview guidance was removed.",
-          "product": "Migration",
-          "sourceId": "doc-2026-12-15-what-you-need-to-know-about-migrating-your-imap-mailboxes-to-microsoft-365-or-office-365-294"
-        },
-        {
-          "title": "China on-premises security add-on procedure increases mail-flow rules from two to three",
-          "detail": "The updated EOP guidance says to configure three, rather than two, on-premises Exchange mail-flow rules so cloud-identified spam reaches Junk Email. It also revises the connectivity test instructions.",
+          "title": "China on-premises security add-on guidance now specifies three rules",
+          "detail": "The China-specific procedure now calls for three on-premises Exchange mail-flow rules instead of two so cloud-identified spam reaches Junk Email folders. It also updates the connectivity test instructions.",
           "product": "EOP",
           "sourceId": "doc-2026-12-15-built-in-security-add-on-for-on-premises-mailboxes-in-china-85"
         },
         {
-          "title": "Microsoft 365 Backup guidance adds restore-point and 30-day licensing specifics",
-          "detail": "The Exchange Online backup page now documents Microsoft 365 Backup for supported mailboxes and restoring modified or deleted items from restore points. It states that unlicensed regular mailboxes become immediately inaccessible, with reconnection possible by reassigning a license within 30 days.",
-          "product": "Exchange Online",
-          "sourceId": "doc-2026-12-15-back-up-email-in-exchange-online-132"
+          "title": "IMAP migration guidance now directs endpoint and batch creation through EAC",
+          "detail": "The revised procedure directs administrators to use the Exchange admin center to create the migration endpoint and batch, prepare the required mailbox CSV, and follow the linked migration steps. The previous Admin center preview guidance was removed.",
+          "product": "Migration",
+          "sourceId": "doc-2026-12-15-what-you-need-to-know-about-migrating-your-imap-mailboxes-to-microsoft-365-or-office-365-294"
         },
         {
-          "title": "Archive guidance separates 3 TB and 1.5 TB auto-expanding capacities by license",
-          "detail": "The large-mailbox migration guidance now states that Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. It also updates retention references to MRM retention tags and policies.",
+          "title": "Large-mailbox guidance distinguishes 3 TB and 1.5 TB archives by license",
+          "detail": "The migration guidance states that Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. Retention guidance now references MRM retention tags and policies.",
           "product": "Migration",
           "sourceId": "doc-2026-12-15-migrate-large-mailboxes-from-on-premises-exchange-to-microsoft-365-exchange-with-retention-polic-274"
         }
@@ -759,11 +759,11 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-15T02:48:38.510Z",
+      "generatedAt": "2026-12-15T20:33:24.465Z",
       "usage": {
-        "inputTokens": 10221,
-        "outputTokens": 8479,
-        "costUsd": 0.012219
+        "inputTokens": 10223,
+        "outputTokens": 3641,
+        "costUsd": 0.006414
       }
     }
   },
@@ -815,37 +815,37 @@
       }
     },
     "2026-12": {
-      "headline": "Outlook’s January 2027 MSIX block and retired Client Access Rules sharpen Exchange planning",
-      "overview": "December was dominated by documentation maintenance: 488 of 493 recorded items were updates, and many representative edits only refreshed metadata or page presentation. The material administrator changes were a January 2027 Outlook security default for .msix and .msixbundle files, explicit retirement guidance for Client Access Rules, and more prescriptive migration and archive-capacity procedures.",
-      "adminImpact": "If users rely on .msix or .msixbundle attachments, whitelist those extensions in OwaMailboxPolicy before the January 2027 rollout. Replace Client Access Rules with Microsoft Entra Conditional Access. Update IMAP migration runbooks to use the Exchange admin center, add the third mail-flow rule in the China security add-on scenario, and review archive-capacity assumptions against license eligibility.",
+      "headline": "Outlook will block MSIX files by default starting January 2027",
+      "overview": "December was dominated by mechanical Microsoft Learn maintenance—metadata, ownership, headings, links, and taxonomy—rather than broad product rollouts. The consequential exceptions were a January 2027 Outlook attachment-security change, EWS migration requirements for cross-tenant calendar features, the recorded retirement of Client Access Rules, and targeted EOP and migration guidance updates.",
+      "adminImpact": "Inventory workflows that rely on .msix or .msixbundle attachments and whitelist any required file types before the January 2027 rollout. Verify that cross-tenant Free/Busy, MailTips, and Calendar Sharing dependencies have moved to Microsoft 365 Cross-Tenant Access Policy; the EWS notice excludes hybrid and on-premises scenarios. Replace Client Access Rules with Microsoft Entra Conditional Access, update China on-premises add-on deployments to use three mail flow rules, and review license-based archive capacity when planning large-mailbox migrations.",
       "keyChanges": [
         {
-          "title": "OwaMailboxPolicy will default-block .msix and .msixbundle",
-          "detail": "Starting January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations that use these file types should whitelist them before rollout; no action is needed otherwise.",
+          "title": "OwaMailboxPolicy will block .msix and .msixbundle files by default",
+          "detail": "Starting in January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations that use these attachments should whitelist them before rollout.",
           "product": "Exchange Online",
           "sourceId": "MC1488841"
         },
         {
-          "title": "Client Access Rules are documented as retired and unsupported",
-          "detail": "The updated guidance states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access as the current access-control option.",
+          "title": "Cross-tenant calendar features require migration from EWS",
+          "detail": "The EWS deprecation, which begins October 1, 2026, affects cross-tenant Free/Busy, MailTips, and Calendar Sharing. Microsoft says migration to Microsoft 365 Cross-Tenant Access Policy was required by early December 2026 to preserve those features; hybrid and on-premises scenarios are excluded.",
+          "product": "Exchange Online",
+          "sourceId": "MC1446796"
+        },
+        {
+          "title": "Client Access Rules guidance now records their September 2025 retirement",
+          "detail": "The updated guidance states that Client Access Rules are retired and unsupported, and points administrators to Microsoft Entra Conditional Access for current access-control requirements.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-140"
         },
         {
-          "title": "IMAP migration guidance now uses an EAC endpoint-and-batch workflow",
-          "detail": "The revised procedure directs administrators to use the Exchange admin center to create a migration endpoint and batch, prepare the required mailbox CSV, and follow the linked migration steps. The previous Admin center preview guidance was removed.",
-          "product": "Migration",
-          "sourceId": "doc-2026-12-15-what-you-need-to-know-about-migrating-your-imap-mailboxes-to-microsoft-365-or-office-365-294"
-        },
-        {
-          "title": "China’s on-premises security add-on procedure now requires three rules",
-          "detail": "The guidance changes the required number of on-premises Exchange mail-flow rules from two to three so cloud-identified spam reaches Junk Email folders. Connectivity-test instructions were updated as well.",
+          "title": "China on-premises security add-on procedure adds a third mail flow rule",
+          "detail": "The revised procedure calls for three, rather than two, on-premises Exchange mail flow rules so cloud-identified spam reaches Junk Email folders. It also updates the connectivity test instructions.",
           "product": "EOP",
           "sourceId": "doc-2026-12-15-built-in-security-add-on-for-on-premises-mailboxes-in-china-85"
         },
         {
-          "title": "Archive-capacity guidance distinguishes 3 TB and 1.5 TB by license",
-          "detail": "The migration guidance now states that Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. Retention guidance now references MRM retention tags and policies.",
+          "title": "Large-mailbox migration guidance distinguishes archive limits by license",
+          "detail": "The updated migration guidance states that Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. Retention instructions now reference MRM retention tags and policies.",
           "product": "Migration",
           "sourceId": "doc-2026-12-15-migrate-large-mailboxes-from-on-premises-exchange-to-microsoft-365-exchange-with-retention-polic-274"
         }
@@ -853,16 +853,16 @@
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-15T02:48:38.510Z",
+      "generatedAt": "2026-12-15T20:33:24.465Z",
       "usage": {
-        "inputTokens": 6359,
-        "outputTokens": 3240,
-        "costUsd": 0.00516
+        "inputTokens": 6317,
+        "outputTokens": 3239,
+        "costUsd": 0.00515
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-15T02:48:38.510Z",
+  "generatedAt": "2026-12-15T20:33:24.465Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -947,22 +947,22 @@
       "costUsd": 0.011698
     },
     "2026-12-15": {
-      "inputTokens": 22613,
-      "outputTokens": 18078,
-      "requests": 3,
-      "costUsd": 0.026216
+      "inputTokens": 45188,
+      "outputTokens": 30337,
+      "requests": 6,
+      "costUsd": 0.045442
     }
   },
   "lastRun": {
-    "inputTokens": 22613,
-    "outputTokens": 18078,
+    "inputTokens": 22575,
+    "outputTokens": 12259,
     "requests": 3,
-    "costUsd": 0.026216
+    "costUsd": 0.019226
   },
   "totalUsage": {
-    "inputTokens": 125667,
-    "outputTokens": 116366,
-    "requests": 54,
-    "costUsd": 0.164772
+    "inputTokens": 148242,
+    "outputTokens": 128625,
+    "requests": 57,
+    "costUsd": 0.183998
   }
 }
