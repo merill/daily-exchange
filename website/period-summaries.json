@@ -433,49 +433,49 @@
       }
     },
     "2026-12-15": {
-      "headline": "Cross-tenant Free/Busy, MailTips, and sharing require Cross-Tenant Access Policy",
-      "overview": "On 15 December, the feed contained 456 updates, no new or removed items, and one Message Center major update. Most supplied documentation edits were metadata or wording maintenance, but the EWS deadline, Client Access Rules retirement, China mail-flow procedure, and migration guidance changes have direct planning or configuration implications.",
-      "adminImpact": "Treat cross-tenant EWS work as time-sensitive: Microsoft required migration to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to preserve the affected features, while hybrid and on-premises scenarios are excluded. Replace Client Access Rules with Microsoft Entra Conditional Access, and apply the revised IMAP, China mail-flow, and archive-capacity guidance where applicable.",
+      "headline": "Cross-tenant Free/Busy, MailTips, and calendar sharing face EWS deprecation deadline",
+      "overview": "The highest-impact update concerns cross-tenant Free/Busy, MailTips, and Calendar Sharing: Microsoft says EWS deprecation starts October 1, 2026, with migration to Microsoft 365 Cross-Tenant Access Policy required by early December 2026; hybrid and on-premises scenarios are excluded. Updated guidance also records Client Access Rules as retired in September 2025, changes the documented Delicensing Resiliency threshold, expands Exchange Online backup guidance, and changes the China on-premises security add-on setup from two mail-flow rules to three. Most other updates are metadata, title, wording, or formatting refreshes.",
+      "adminImpact": "Verify that affected cross-tenant features have been moved to Cross-Tenant Access Policy, noting that the stated early-December 2026 target has passed for this reporting period. Replace Client Access Rules with Microsoft Entra Conditional Access. For the China on-premises security add-on scenario, use three mail-flow rules. Assess Delicensing Resiliency eligibility using the documented threshold of more than 1,000 non-trial licenses, and review backup coverage and the 30-day license-reassignment window for unlicensed regular mailboxes.",
       "keyChanges": [
         {
-          "title": "EWS deprecation sets a cross-tenant migration requirement",
-          "detail": "Microsoft’s major-update notice says EWS deprecation began October 1, 2026, affecting cross-tenant Free/Busy, MailTips, and Calendar Sharing. Maintaining those features requires migration to Microsoft 365 Cross-Tenant Access Policy; the stated deadline was early December 2026. Hybrid and on-premises scenarios are excluded.",
+          "title": "Cross-Tenant Access Policy becomes required for shared-calendar capabilities",
+          "detail": "The Message Center major update says EWS deprecation begins October 1, 2026. Cross-tenant Free/Busy, MailTips, and Calendar Sharing must be migrated to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to maintain those features; hybrid and on-premises scenarios are excluded.",
           "product": "Exchange Online",
           "sourceId": "MC1446796"
         },
         {
-          "title": "Client Access Rules guidance records the September 2025 retirement",
-          "detail": "The article now states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs, so remaining Client Access Rules controls should be replaced.",
+          "title": "Client Access Rules guidance now directs administrators to Conditional Access",
+          "detail": "The updated page states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs, so administrators using Client Access Rules must replace those controls.",
           "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-140"
+          "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-13"
         },
         {
-          "title": "China security add-on guidance increases the mail-flow rule count",
-          "detail": "The China-specific procedure now calls for three, rather than two, on-premises Exchange mail-flow rules so cloud-identified spam reaches Junk Email folders. The connectivity-test instructions were also updated.",
+          "title": "China on-premises security add-on guidance changes from two rules to three",
+          "detail": "The updated setup guidance says administrators must configure three, rather than two, on-premises Exchange mail-flow rules so cloud-identified spam reaches Junk Email folders. Connectivity test instructions were updated as well.",
           "product": "EOP",
-          "sourceId": "doc-2026-12-15-built-in-security-add-on-for-on-premises-mailboxes-in-china-85"
+          "sourceId": "doc-2026-12-15-built-in-security-add-on-for-on-premises-mailboxes-in-china-06"
         },
         {
-          "title": "IMAP migration instructions now use EAC endpoints and batches",
-          "detail": "The migration article directs administrators to use the Exchange admin center to create the migration endpoint and batch, prepare a required mailbox CSV, and follow the linked migration steps. Earlier Admin center preview guidance was removed.",
-          "product": "Migration",
-          "sourceId": "doc-2026-12-15-what-you-need-to-know-about-migrating-your-imap-mailboxes-to-microsoft-365-or-office-365-294"
+          "title": "Delicensing Resiliency guidance documents a 1,000-license threshold",
+          "detail": "The documented requirement changed from more than 5,000 to more than 1,000 non-trial licenses, with notification examples also added. Administrators assessing eligibility should use the revised threshold.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-15-get-started-with-delicensing-resiliency-in-exchange-online-30"
         },
         {
-          "title": "Archive guidance distinguishes 3 TB and 1.5 TB capacities",
-          "detail": "Large-mailbox migration guidance now states that Exchange Online auto-expanding archives can reach 3 TB for eligible licenses, while other licenses remain at 1.5 TB. It also updates retention guidance to reference MRM retention tags and policies.",
-          "product": "Migration",
-          "sourceId": "doc-2026-12-15-migrate-large-mailboxes-from-on-premises-exchange-to-microsoft-365-exchange-with-retention-polic-274"
+          "title": "Exchange Online backup guidance adds restore-point and licensing details",
+          "detail": "The updated page documents Microsoft 365 Backup for supported Exchange Online mailboxes and restoring modified or deleted items from restore points. It also states that unlicensed regular mailboxes become immediately inaccessible, with reconnection possible by reassigning a license within 30 days.",
+          "product": "Exchange Online",
+          "sourceId": "doc-2026-12-15-back-up-email-in-exchange-online-11"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-15T20:33:24.465Z",
+      "generatedAt": "2026-12-16T04:50:30.998Z",
       "usage": {
-        "inputTokens": 6035,
-        "outputTokens": 5379,
-        "costUsd": 0.007662
+        "inputTokens": 5382,
+        "outputTokens": 6235,
+        "costUsd": 0.008558
       }
     },
     "2026-12-16": {
@@ -749,49 +749,49 @@
       }
     },
     "2026-12-14": {
-      "headline": "EWS deprecation deadline and Outlook coexistence controls drive Exchange planning",
-      "overview": "The week's consequential items combine an EWS migration deadline, a major extension to classic Outlook support, and concrete administrator procedures. Cross-tenant Free/Busy, MailTips, and Calendar Sharing must move to Microsoft 365 Cross-Tenant Access Policy by early December 2026, while classic Outlook support now extends from 2029 to at least 2035. The substantive documentation updates add a per-user new Outlook launch policy, record Client Access Rules as retired, and revise IMAP migration steps. Much of the remaining update volume consists of metadata, title, and publishing cleanup.",
-      "adminImpact": "Verify that affected cross-tenant features have moved off EWS, especially since the stated early-December 2026 requirement has passed. Review Outlook coexistence plans for January 2027, use the per-user HKCU launch-button policy when applicable, replace Client Access Rules with Microsoft Entra Conditional Access, and follow the revised EAC-based IMAP procedure with the required mailbox CSV. Metadata-only updates require no action.",
+      "headline": "Cross-tenant Free/Busy and MailTips require migration before EWS deprecation",
+      "overview": "Cross-tenant Free/Busy, MailTips, and Calendar Sharing must move to Microsoft 365 Cross-Tenant Access Policy by early December 2026, ahead of Exchange Web Services (EWS) deprecation beginning October 1, 2026; hybrid and on-premises scenarios are excluded. A separate Message Center notice extends classic Outlook for Windows support from 2029 to at least 2035, with a side-by-side new Outlook button planned from January 2027 and no automatic switch planned for March 2027. Other significant guidance changes document Client Access Rules as retired, add a New Outlook launch-button policy, and revise the Delicensing Resiliency threshold.",
+      "adminImpact": "Confirm cross-tenant EWS migration status against the early-December 2026 deadline and use Cross-Tenant Access Policy for the three affected features. Replace Client Access Rules with Microsoft Entra Conditional Access. If deploying the optional New Outlook control, apply UseNewOutlookLaunchButton per user in HKCU and restart classic Outlook; automatic migrations still take precedence. Use the updated threshold of over 1,000 non-trial licenses when assessing Delicensing Resiliency. Other actionable runbook edits include EAC-based IMAP migration, a third mail-flow rule for the China on-premises security add-on, and 3 TB archive guidance for eligible licenses; the remaining updates are largely editorial.",
       "keyChanges": [
         {
-          "title": "EWS cross-tenant features face an early-December migration requirement",
-          "detail": "The Message Center update says EWS deprecation starts October 1, 2026, affecting cross-tenant Free/Busy, MailTips, and Calendar Sharing. Migration to Microsoft 365 Cross-Tenant Access Policy is required by early December 2026 to maintain those features; hybrid and on-premises scenarios are excluded. Administrators should verify the migration status of affected tenants.",
-          "product": "Exchange Online",
+          "title": "Cross-tenant collaboration features get an EWS migration deadline",
+          "detail": "EWS deprecation starts October 1, 2026, affecting cross-tenant Free/Busy, MailTips, and Calendar Sharing. Migration to Microsoft 365 Cross-Tenant Access Policy is required by early December 2026 to maintain them; hybrid and on-premises scenarios are excluded.",
+          "product": "Exchange Online (EWS)",
           "sourceId": "MC1446796"
         },
         {
           "title": "Classic Outlook support extends to at least 2035",
-          "detail": "Support for classic Outlook for Windows is extended from 2029 to at least 2035, aligning with Exchange Server on-premises. Starting in January 2027, a new button will support running new Outlook alongside classic Outlook. The update also says migration remains admin-controlled, with no automatic switch planned for March 2027.",
-          "product": "Exchange Online",
+          "detail": "Support for classic Outlook for Windows moves from 2029 to at least 2035. Starting in January 2027, a new button will allow new Outlook to run alongside classic Outlook; migration remains admin-controlled, with no automatic switch planned for March 2027.",
+          "product": "Outlook for Windows",
           "sourceId": "MC1594989"
         },
         {
-          "title": "UseNewOutlookLaunchButton gives classic Outlook a per-user launch control",
-          "detail": "The updated guidance documents the optional UseNewOutlookLaunchButton registry policy. Administrators can retain the existing toggle, enable a launch button for side-by-side use, or follow Microsoft's managed default. The setting is applied per user under HKCU, classic Outlook must be restarted, and automatic migrations take precedence.",
+          "title": "New Outlook launch-button control is now documented",
+          "detail": "The added UseNewOutlookLaunchButton registry policy lets administrators retain the existing toggle, enable a side-by-side launch button, or follow Microsoft’s managed default. It is a per-user HKCU setting and requires restarting classic Outlook; automatic migrations take precedence.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-16-enable-disable-employee-access-new-outlook-01"
         },
         {
-          "title": "Client Access Rules guidance now directs access control to Entra",
-          "detail": "The updated Exchange Online guidance states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access as the current access-control option, so administrators using Client Access Rules need to replace those controls with Conditional Access policies.",
+          "title": "Client Access Rules guidance now points to Conditional Access",
+          "detail": "The updated article states that Client Access Rules were retired in September 2025 and are no longer supported. Microsoft Entra Conditional Access is identified as the current access-control option.",
           "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-140"
+          "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-13"
         },
         {
-          "title": "Revised IMAP guidance specifies EAC endpoint and batch procedure",
-          "detail": "The IMAP migration page now directs administrators to use the Exchange admin center to create a migration endpoint and batch, prepare the required mailbox CSV, and follow the linked migration steps. The previous Admin center preview guidance was removed.",
-          "product": "Migration",
-          "sourceId": "doc-2026-12-15-what-you-need-to-know-about-migrating-your-imap-mailboxes-to-microsoft-365-or-office-365-294"
+          "title": "Delicensing Resiliency guidance changes the license threshold",
+          "detail": "The documented requirement changes from over 5,000 to over 1,000 non-trial licenses. The page also adds notification examples and updates related terminology and formatting.",
+          "product": "Recipients",
+          "sourceId": "doc-2026-12-15-get-started-with-delicensing-resiliency-in-exchange-online-30"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T02:29:03.999Z",
+      "generatedAt": "2026-12-16T04:50:30.998Z",
       "usage": {
-        "inputTokens": 10245,
-        "outputTokens": 5063,
-        "costUsd": 0.008125
+        "inputTokens": 5449,
+        "outputTokens": 6419,
+        "costUsd": 0.008793
       }
     }
   },
@@ -843,54 +843,54 @@
       }
     },
     "2026-12": {
-      "headline": "MSIX blocking, EWS migration deadlines, and Outlook coexistence reshape Exchange planning",
-      "overview": "December was largely a maintenance month, with many Learn entries changing only metadata, titles, ownership, or links. The substantive developments were a January 2027 default block for .msix and .msixbundle files, an already-due EWS migration requirement for specified cross-tenant features, and a significant extension of classic Outlook support alongside new coexistence controls. Updated guidance also records Client Access Rules as retired and unsupported.",
-      "adminImpact": "Before the January rollout, whitelist .msix or .msixbundle only where business workflows require them. Immediately verify that cross-tenant Free/Busy, MailTips, and Calendar Sharing have moved to Microsoft 365 Cross-Tenant Access Policy; hybrid and on-premises scenarios are excluded. Review Outlook coexistence plans, use the per-user HKCU launch-button policy where needed, and replace Client Access Rules with Microsoft Entra Conditional Access. Metadata-only documentation edits require no action.",
+      "headline": "Cross-tenant EWS migration and January 2027 MSIX blocking drive Exchange planning",
+      "overview": "December’s most consequential Exchange changes center on lifecycle, access, and file-handling controls. Microsoft says cross-tenant Free/Busy, MailTips, and Calendar Sharing must move to Microsoft 365 Cross-Tenant Access Policy by early December 2026 as EWS deprecation begins October 1, 2026; hybrid and on-premises scenarios are excluded. From January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle files by default. Classic Outlook for Windows support is also extended to at least 2035, with a planned side-by-side launch option for new Outlook. Most other updates refined migration procedures, examples, terminology, or page metadata.",
+      "adminImpact": "Confirm the status of cross-tenant Free/Busy, MailTips, and Calendar Sharing migration and use Microsoft 365 Cross-Tenant Access Policy for those features. Identify workflows that depend on .msix or .msixbundle files and whitelist them in OwaMailboxPolicy before the January 2027 rollout if needed. For New Outlook coexistence, the UseNewOutlookLaunchButton policy is applied per user in HKCU and requires a classic Outlook restart. Replace Client Access Rules with Microsoft Entra Conditional Access; no automatic Outlook switch is planned for March 2027.",
       "keyChanges": [
         {
-          "title": "Outlook web and new Windows Outlook will block MSIX packages by default",
-          "detail": "Starting January 2027, OwaMailboxPolicy will block .msix and .msixbundle file types by default in Outlook on the web and new Outlook for Windows. Organizations that use these file types should whitelist them before rollout; no action is needed otherwise.",
-          "product": "Exchange Online",
-          "sourceId": "MC1488841"
-        },
-        {
-          "title": "Cross-tenant calendar and MailTips scenarios must move off EWS",
-          "detail": "EWS deprecation starts October 1, 2026. Cross-tenant Free/Busy, MailTips, and Calendar Sharing must migrate to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to maintain service; hybrid and on-premises scenarios are excluded. Because that target has passed, affected tenants should verify their status now.",
+          "title": "Cross-tenant calendar and MailTips dependencies must leave EWS",
+          "detail": "Microsoft’s update says EWS deprecation begins October 1, 2026. Cross-tenant Free/Busy, MailTips, and Calendar Sharing must move to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to maintain those features; hybrid and on-premises scenarios are excluded.",
           "product": "Exchange Online",
           "sourceId": "MC1446796"
         },
         {
-          "title": "Classic Outlook support extends to at least 2035, with side-by-side launch controls",
-          "detail": "Support for classic Outlook for Windows extends from 2029 to at least 2035, aligning with Exchange Server on-premises. Starting January 2027, a new button will allow new and classic Outlook to run side by side; migration remains admin-controlled, with no automatic switch planned in March 2027.",
+          "title": "OwaMailboxPolicy will block MSIX file types by default",
+          "detail": "Starting January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations that use these file types should whitelist them before rollout; no action is needed otherwise.",
+          "product": "Exchange Online",
+          "sourceId": "MC1488841"
+        },
+        {
+          "title": "Classic Outlook support now extends to at least 2035",
+          "detail": "Support for classic Outlook for Windows moves from 2029 to at least 2035, aligning with Exchange Server on-premises. Starting January 2027, a new button will support running new Outlook alongside classic Outlook; migration remains admin-controlled, with no automatic switch planned for March 2027.",
           "product": "Exchange Online",
           "sourceId": "MC1594989"
         },
         {
-          "title": "Client Access Rules are documented as retired and unsupported",
-          "detail": "Updated Exchange Online guidance states that Client Access Rules were retired in September 2025 and are no longer supported. It directs administrators to Microsoft Entra Conditional Access for current access-control needs.",
-          "product": "Clients and mobile",
-          "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-140"
-        },
-        {
-          "title": "New Outlook launch-button policy is documented for per-user coexistence",
-          "detail": "The revised employee-access guidance adds the UseNewOutlookLaunchButton registry policy. Administrators can retain the existing toggle, enable a launch button for side-by-side use, or follow Microsoft's managed default. The per-user HKCU setting requires restarting classic Outlook, and automatic migrations still take precedence.",
+          "title": "UseNewOutlookLaunchButton adds a per-user coexistence control",
+          "detail": "The updated guidance adds the UseNewOutlookLaunchButton registry policy, allowing administrators to retain the existing toggle, enable a launch button for side-by-side use, or follow Microsoft’s managed default. The setting uses per-user HKCU, requires restarting classic Outlook, and remains subordinate to automatic migrations.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-16-enable-disable-employee-access-new-outlook-01"
+        },
+        {
+          "title": "Client Access Rules are documented as retired",
+          "detail": "The guidance now states that Client Access Rules were retired in September 2025 and are no longer supported. Microsoft Entra Conditional Access is identified as the current access-control option.",
+          "product": "Clients and mobile",
+          "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-13"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-16T02:29:03.999Z",
+      "generatedAt": "2026-12-16T04:50:30.998Z",
       "usage": {
-        "inputTokens": 6373,
-        "outputTokens": 3794,
-        "costUsd": 0.005827
+        "inputTokens": 6549,
+        "outputTokens": 4886,
+        "costUsd": 0.007173
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-16T02:29:03.999Z",
+  "generatedAt": "2026-12-16T04:50:30.998Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
@@ -975,22 +975,22 @@
       "costUsd": 0.045442
     },
     "2026-12-16": {
-      "inputTokens": 17782,
-      "outputTokens": 9715,
-      "requests": 3,
-      "costUsd": 0.015214
+      "inputTokens": 35162,
+      "outputTokens": 27255,
+      "requests": 6,
+      "costUsd": 0.039738
     }
   },
   "lastRun": {
-    "inputTokens": 17782,
-    "outputTokens": 9715,
+    "inputTokens": 17380,
+    "outputTokens": 17540,
     "requests": 3,
-    "costUsd": 0.015214
+    "costUsd": 0.024524
   },
   "totalUsage": {
-    "inputTokens": 166024,
-    "outputTokens": 138340,
-    "requests": 60,
-    "costUsd": 0.199212
+    "inputTokens": 183404,
+    "outputTokens": 155880,
+    "requests": 63,
+    "costUsd": 0.223736
   }
 }
