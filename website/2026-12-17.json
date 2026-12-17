@@ -1,0 +1,95 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [],
+  "deletedFiles": [],
+  "messageCenterItems": [
+    {
+      "id": "MC1596388",
+      "source": "mc",
+      "sourceLabel": "Message Center",
+      "date": "2026-12-16",
+      "title": "Microsoft Outlook for mobile and Mac: Prepare for meetings with Copilot from invitations",
+      "summary": "Outlook for iOS, Android, and Mac will add a Copilot card to meeting invitations, enabling users with a Microsoft 365 Copilot license to generate brief meeting summaries from related content. Rollout starts mid-January 2027, requiring no admin action. Users can also continue conversations in Copilot chat.",
+      "product": {
+        "slug": "exchange-online",
+        "name": "Exchange Online",
+        "short": "Exchange Online",
+        "learn": "https://learn.microsoft.com/en-us/exchange/exchange-online",
+        "icon": "exchange-online.svg"
+      },
+      "topic": {
+        "slug": "general",
+        "name": "General",
+        "icon": "/assets/topics/general.svg"
+      },
+      "changeType": "Message",
+      "url": "/message-center/MC1596388/",
+      "originalUrl": "https://mc.merill.net/message/MC1596388",
+      "body": "<p><b><b>What and why</b></b></p><p>We are adding a Copilot card to meeting invitation emails in Outlook for iOS, Android, and Mac to help users prepare for upcoming meetings without leaving their inbox. When a user taps the card, Copilot creates a short meeting brief with 3-4 key points based on related emails, documents, chats, and earlier meetings the user can access. Users can continue the conversation in Copilot chat for more detail.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High):</b> Rollout will begin in mid-January 2027 and is expected to complete by early February 2027.</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Users with a Microsoft 365 Copilot license who receive invitations to upcoming meetings in Outlook for iOS, Android, or Mac.</li></ul><p><i>Platforms and services</i></p><ul><li>Outlook for iOS</li><li>Outlook for Android</li><li>Outlook for Mac</li><li>Microsoft Copilot</li></ul><p><i>What will happen</i></p><ul><li>A Copilot card will appear at the top of an email containing an invitation to an upcoming meeting.</li><li>Users can tap the Copilot card to generate a short meeting brief. Copilot will not generate the brief until the user taps the card.</li><li>The brief will contain 3-4 key points based on related emails, documents, chats, and earlier meetings the user can access.</li><li>Users can continue in Copilot chat to ask follow-up questions, such as confirming action items or drafting an agenda.</li></ul><p><i>Copilot card experience as shown on Outlook for iOS</i></p><p></p><p><b><b>Action required and recommendations</b></b></p><p>No admin action is required.</p><p><b><b>Learn more</b></b></p><ul><li><a href=\"https://support.microsoft.com/outlook/prepare-for-your-meeting-with-copilot\" rel=\"noopener noreferrer\">Prepare for your meeting with Copilot | Microsoft Support</a></li></ul><p><b><b>Compliance considerations</b></b></p><p><i>Does the change provide end users any new way of interacting with generative AI?</i></p><ul><li><b>Yes.</b> Users will see meeting details directly within their email inbox, instead of interacting with meeting details via Copilot Chat.</li></ul>",
+      "category": "planForChange",
+      "services": [
+        "Exchange Online"
+      ],
+      "tags": [
+        "New feature",
+        "User impact"
+      ],
+      "startDate": "2026-12-16T23:49:23Z",
+      "endDate": "2027-03-12T06:00:00Z",
+      "lastModifiedDateTime": "2026-12-16T23:50:46.327Z",
+      "version": "2026-12-16T23:50:46.327Z",
+      "eventId": "message-center:MC1596388:2026-12-16T23:50:46.327Z",
+      "firstSeenAt": "2026-12-17T02:29:55.997Z"
+    },
+    {
+      "id": "MC1596385",
+      "source": "mc",
+      "sourceLabel": "Message Center",
+      "date": "2026-12-16",
+      "title": "Microsoft Outlook for iOS and iPadOS: View meeting details with the new calendar lock screen widget",
+      "summary": "Microsoft Outlook for iOS and iPadOS will introduce a lock screen calendar widget showing upcoming meeting details. Available from mid-January 2027, users must add it manually. Organizations can control widget visibility via Intune policies. No compliance issues identified; communication and documentation updates are recommended.",
+      "product": {
+        "slug": "exchange-online",
+        "name": "Exchange Online",
+        "short": "Exchange Online",
+        "learn": "https://learn.microsoft.com/en-us/exchange/exchange-online",
+        "icon": "exchange-online.svg"
+      },
+      "topic": {
+        "slug": "general",
+        "name": "General",
+        "icon": "/assets/topics/general.svg"
+      },
+      "changeType": "Major update",
+      "url": "/message-center/MC1596385/",
+      "originalUrl": "https://mc.merill.net/message/MC1596385",
+      "body": "<p><b><b>What and why</b></b></p><p>We are introducing a calendar widget for the iPhone and iPad lock screen in Outlook for iOS and iPadOS. The widget lets users see their next meeting, including the start time and location, at a glance without opening Outlook. Tapping the widget takes users directly to the meeting details or their calendar.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High):</b> Rollout will begin in mid-January 2027 and is expected to complete by early February 2027.</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Outlook for iOS and iPadOS users</li></ul><p><i>Platforms and services</i></p><ul><li>Outlook for iOS</li><li>Outlook for iPadOS</li></ul><p><i>What will happen</i></p><ul><li>Users can add the Outlook calendar widget to their iPhone or iPad lock screen from the lock screen customization menu. <b>The widget is not added automatically.</b></li><li>When users add the widget, upcoming meeting details such as title, time, and location are visible on the lock screen while the device is locked.</li></ul><p></p><ul><li>The lock screen widget follows the same Intune policies as existing Outlook widgets. If your organization disables Outlook widgets through app configuration (<code>com.microsoft.outlook.WidgetsAvailable.IntuneMAMOnly</code>) or Intune App Protection Policies, the lock screen widget will not show calendar data.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No action is required if your organization allows calendar details on locked devices. If your organization does not allow them, disable Outlook widgets using app configuration or Intune App Protection Policies <b>before rollout begins in mid-January 2027</b>. These settings apply to all Outlook widgets, including home screen widgets.</p><p>We recommend that you communicate this change to helpdesk staff and update your internal documentation as appropriate.</p><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "category": "planForChange",
+      "services": [
+        "Exchange Online"
+      ],
+      "tags": [
+        "New feature",
+        "User impact",
+        "Admin impact"
+      ],
+      "startDate": "2026-12-16T23:47:23Z",
+      "endDate": "2027-03-12T06:00:00Z",
+      "lastModifiedDateTime": "2026-12-16T23:48:06.147Z",
+      "version": "2026-12-16T23:48:06.147Z",
+      "eventId": "message-center:MC1596385:2026-12-16T23:48:06.147Z",
+      "firstSeenAt": "2026-12-17T02:29:55.997Z"
+    }
+  ],
+  "summary": {
+    "totalCommits": 0,
+    "totalFiles": 0,
+    "authors": []
+  },
+  "englishSummary": {
+    "overview": "No substantive Exchange Online documentation changes were detected for this report.",
+    "groups": [],
+    "highlights": [],
+    "generatedBy": "fallback"
+  }
+}
