@@ -1,6 +1,33 @@
 {
   "newFiles": [],
-  "modifiedFiles": [],
+  "modifiedFiles": [
+    {
+      "filename": "Exchange/ExchangeOnline/permissions-exo/permissions-exo.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "diff --git a/Exchange/ExchangeOnline/permissions-exo/permissions-exo.md b/Exchange/ExchangeOnline/permissions-exo/permissions-exo.md\nindex 36c4cc0..05c5891 100644\n--- a/Exchange/ExchangeOnline/permissions-exo/permissions-exo.md\n+++ b/Exchange/ExchangeOnline/permissions-exo/permissions-exo.md\n@@ -179,7 +179,7 @@ Tip\n | Message Tracking | Enables admins to track messages in an organization. | Compliance Management  Organization Management  Recipient Management  Records Management |\r\n | Migration | Enables admins to migrate mailboxes and mailbox content into or out of an organization. | Organization Management  Recipient Management |\r\n | Move Mailboxes | Enables admins to move mailboxes. | Organization Management  Recipient Management |\r\n-| O365SupportViewConfig^\\*^ | Not used | None |\r\n+| O365SupportViewConfig^\\*^ | Intended for Microsoft Support. This role can't be delegated to anyone else. | None |\r\n | Org Custom Apps | Enables users to view and modify their org custom apps. | Organization Management |\r\n | Org Marketplace Apps | Enables users to view and modify their org marketplace apps. | Organization Management |\r\n | Organization Client Access | Enables admins to manage Client Access settings in an organization. | Organization Management |\r\n",
+      "baseCommitSha": "84a0941a2c8a26917c5168e79fcae212e6fa1b7a",
+      "commitSha": "ca950b0e433607d17338be918b2468b089eaaaf5",
+      "commitMessage": "Mirror Learn: 1 changed",
+      "commitAuthor": "github-actions[bot]",
+      "commitDate": "2026-12-17 16:55:35 +0000",
+      "githubUrl": "https://github.com/merill/exchange-docs-mirror/blob/main/Exchange/ExchangeOnline/permissions-exo/permissions-exo.md",
+      "publicDocsUrl": "https://learn.microsoft.com/en-us/exchange/permissions-exo/permissions-exo",
+      "eventId": "exchange-docs:ca950b0e433607d17338be918b2468b089eaaaf5:modified:Exchange/ExchangeOnline/permissions-exo/permissions-exo.md",
+      "firstSeenAt": "2026-12-17T20:29:27.366Z",
+      "englishSummary": {
+        "category": "Doc update",
+        "headline": "O365SupportViewConfig role is documented for Microsoft Support only",
+        "summary": "The documentation now states that this role is intended for Microsoft Support and cannot be delegated to anyone else, replacing the previous “Not used” description.",
+        "adminImpact": "Administrators should not plan to delegate this role.",
+        "actionRequired": false,
+        "generatedBy": "openai",
+        "model": "gpt-5.6-luna"
+      }
+    }
+  ],
   "deletedFiles": [],
   "messageCenterItems": [
     {
@@ -79,17 +106,77 @@
       "version": "2026-12-16T23:48:06.147Z",
       "eventId": "message-center:MC1596385:2026-12-16T23:48:06.147Z",
       "firstSeenAt": "2026-12-17T02:29:55.997Z"
+    },
+    {
+      "id": "MC1597155",
+      "source": "mc",
+      "sourceLabel": "Message Center",
+      "date": "2026-12-17",
+      "title": "Retiring the LinkedIn sections from the Microsoft 365 profile card",
+      "summary": "Summary: We have retired a component of the Microsoft 365 profile card, due to an issue identified within an underlying service.  This change means the LinkedIn sections of the profile card will no longer be shown.",
+      "product": {
+        "slug": "exchange-online",
+        "name": "Exchange Online",
+        "short": "Exchange Online",
+        "learn": "https://learn.microsoft.com/en-us/exchange/exchange-online",
+        "icon": "exchange-online.svg"
+      },
+      "topic": {
+        "slug": "general",
+        "name": "General",
+        "icon": "/assets/topics/general.svg"
+      },
+      "changeType": "Message",
+      "url": "/message-center/MC1597155/",
+      "originalUrl": "https://mc.merill.net/message/MC1597155",
+      "body": "<div><p><span><b>Summary: </b></span><span><span>We have retired a </span><span>component</span><span> of the Microsoft 365 profile card, due to an issue </span><span>identified</span><span> within an underlying service. This change means the LinkedIn sections of the profile card will no longer be shown. Other profile card functionality will remain available. </span></span><span> </span><span>&nbsp;</span></p><p><b><span>When this will happen</span><span>?</span></b><span><b>&nbsp;</b></span></p></div><div><p><span><span>The deprecation of the feature will be completed on </span><span>Thursday</span></span><span>, </span><span><span>December 1</span><span>7, </span><span>2026</span><span>.</span></span><span>&nbsp;</span></p><p><b><span>How this will affect your organization</span><span>?</span></b><span><b>&nbsp;</b></span></p></div><div><p><span>The LinkedIn sections, including the LinkedIn tab will be removed from Microsoft 365 profile card across supported Microsoft 365 applications, including Outlook, Teams, and other Microsoft 365 experiences.</span><span> </span><span>&nbsp;</span></p><p><span><br></span></p></div><div><p><span>This change applies to both users' own profile cards and the profile cards of other people where these sections are currently available.</span><span> </span><span>&nbsp;</span></p><p><span><br></span></p></div><div><p><span>Users can continue to discover information about people they work with by visiting their </span><span>profiles directly via LinkedIn.com</span><span>. Other profile card functionality will remain available.  </span><span>&nbsp;</span></p><p><span><br></span></p></div><div><p><span><span>End of </span><span>message</span><span>. </span></span><span>&nbsp;</span></p></div>",
+      "category": "planForChange",
+      "services": [
+        "Exchange Online",
+        "SharePoint Online",
+        "Microsoft OneDrive",
+        "Microsoft Teams",
+        "Microsoft 365 apps",
+        "Microsoft Viva"
+      ],
+      "tags": [
+        "Admin impact",
+        "Retirement"
+      ],
+      "startDate": "2026-12-17T16:49:36Z",
+      "endDate": "2027-01-17T16:49:36Z",
+      "lastModifiedDateTime": "2026-12-17T16:51:47.627Z",
+      "version": "2026-12-17T16:51:47.627Z",
+      "eventId": "message-center:MC1597155:2026-12-17T16:51:47.627Z",
+      "firstSeenAt": "2026-12-17T20:29:33.851Z"
     }
   ],
   "summary": {
-    "totalCommits": 0,
-    "totalFiles": 0,
-    "authors": []
+    "totalCommits": 1,
+    "totalFiles": 1,
+    "authors": [
+      "github-actions[bot]"
+    ]
   },
   "englishSummary": {
-    "overview": "No substantive Exchange Online documentation changes were detected for this report.",
-    "groups": [],
-    "highlights": [],
+    "overview": "Today's report includes 0 new, 1 updated, and 0 removed Exchange Online documentation files across 1 documentation area.",
+    "groups": [
+      {
+        "category": "Doc update",
+        "title": "Security and compliance",
+        "summary": "The documentation now states that this role is intended for Microsoft Support and cannot be delegated to anyone else, replacing the previous “Not used” description.",
+        "sourceFiles": [
+          "Exchange/ExchangeOnline/permissions-exo/permissions-exo.md"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "category": "Doc update",
+        "headline": "Security and compliance",
+        "detail": "The documentation now states that this role is intended for Microsoft Support and cannot be delegated to anyone else, replacing the previous “Not used” description."
+      }
+    ],
     "generatedBy": "fallback"
   }
 }
