@@ -1,0 +1,55 @@
+{
+  "newFiles": [],
+  "modifiedFiles": [],
+  "deletedFiles": [],
+  "messageCenterItems": [
+    {
+      "id": "MC1603745",
+      "source": "mc",
+      "sourceLabel": "Message Center",
+      "date": "2026-12-23",
+      "title": "Reminder: SMTP AUTH Basic authentication will be disabled by default starting late January 2027",
+      "summary": "Starting late January 2027, Exchange Online will disable Basic authentication for SMTP AUTH by default, completing by mid-March. Affected mailboxes must switch to modern authentication (OAuth) or request exemptions. Use the SMTP AUTH Clients Submission report and self-service diagnostic to manage the transition.",
+      "product": {
+        "slug": "exchange-online",
+        "name": "Exchange Online",
+        "short": "Exchange Online",
+        "learn": "https://learn.microsoft.com/en-us/exchange/exchange-online",
+        "icon": "exchange-online.svg"
+      },
+      "topic": {
+        "slug": "developer",
+        "name": "PowerShell and APIs",
+        "icon": "/assets/topics/developer.svg"
+      },
+      "changeType": "Message",
+      "url": "/message-center/MC1603745/",
+      "originalUrl": "https://mc.merill.net/message/MC1603745",
+      "body": "<p><b>What and why</b></p><p>As announced earlier this year, Exchange Online will soon disable Basic authentication for SMTP AUTH client submission by default. The rollout starts in late January 2027 and will reach tenants gradually.</p><p><b>Rollout schedule</b></p><p>General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out on late January 2027 and expect to complete by mid-March 2027.</p><p><b>Impact on your organization</b></p><p>Once the change reaches your tenant, apps, devices and workflows that still use Basic authentication for SMTP AUTH won't be able to send mail unless the mailbox has an exemption. This is a planned change, so blocked messages are by design and don't qualify for an urgent support escalation.</p><p><b>Action required / Recommendations</b></p><p>Find affected mailboxes with the SMTP AUTH Clients Submission report in the Exchange admin center. Move apps and devices to modern authentication (OAuth) wherever you can.</p><p>For those needing more time who have not contacted support to request an exemption yet, you can use the new self-service diagnostic to exempt up to 50 mailboxes until March 31, 2027. For full details and step-by-step instructions for the diagnostic, visit the blog post: <a href=\"https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078\" rel=\"noopener noreferrer\">Reminder: SMTP AUTH Basic Authentication Will Be Disabled by Default Soon | Microsoft Community Hub</a></p><p><b>Compliance considerations</b></p><p>This change disables a legacy, less-secure authentication method (Basic auth for SMTP AUTH) in favor of modern authentication (OAuth); it does not alter how customer data is stored or accessed, and existing exemption and diagnostic tooling allows admins to manage the transition for mailboxes that still require time to migrate.</p><p>&nbsp;</p>",
+      "category": "preventOrFixIssue",
+      "services": [
+        "Exchange Online"
+      ],
+      "tags": [
+        "Admin impact"
+      ],
+      "startDate": "2026-12-23T04:43:34Z",
+      "endDate": "2027-05-11T07:00:00Z",
+      "lastModifiedDateTime": "2026-12-23T04:43:39.793Z",
+      "version": "2026-12-23T04:43:39.793Z",
+      "eventId": "message-center:MC1603745:2026-12-23T04:43:39.793Z",
+      "firstSeenAt": "2026-12-23T08:30:29.244Z"
+    }
+  ],
+  "summary": {
+    "totalCommits": 0,
+    "totalFiles": 0,
+    "authors": []
+  },
+  "englishSummary": {
+    "overview": "No substantive Exchange Online documentation changes were detected for this report.",
+    "groups": [],
+    "highlights": [],
+    "generatedBy": "fallback"
+  }
+}

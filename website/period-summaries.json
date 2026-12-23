@@ -567,6 +567,28 @@
         "outputTokens": 722,
         "costUsd": 0.001071
       }
+    },
+    "2026-12-23": {
+      "headline": "SMTP AUTH Basic authentication defaults off starting late January 2027",
+      "overview": "Exchange Online is reminding administrators that Basic authentication for SMTP AUTH will be disabled by default starting in late January 2027, with the change completing by mid-March. Affected mailboxes must move to OAuth-based modern authentication or request exemptions.",
+      "adminImpact": "Use the SMTP AUTH Clients Submission report to identify affected mailboxes and the self-service diagnostic to manage the transition. Plan remediation before the late-January start of the rollout.",
+      "keyChanges": [
+        {
+          "title": "SMTP AUTH requires OAuth or an exemption",
+          "detail": "Exchange Online will disable Basic authentication for SMTP AUTH by default beginning in late January 2027, completing the change by mid-March. Mailboxes that still rely on Basic authentication must switch to OAuth or request an exemption.",
+          "product": "Exchange Online",
+          "sourceId": "MC1603745"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-23T08:30:29.390Z",
+      "usage": {
+        "inputTokens": 1034,
+        "outputTokens": 402,
+        "costUsd": 0.000689
+      }
     }
   },
   "weeks": {
@@ -855,6 +877,28 @@
         "outputTokens": 5725,
         "costUsd": 0.008075
       }
+    },
+    "2026-12-21": {
+      "headline": "SMTP AUTH Basic authentication defaults off from late January 2027",
+      "overview": "Exchange Online will disable Basic authentication for SMTP AUTH by default starting in late January 2027, with the change completing by mid-March.",
+      "adminImpact": "Affected mailboxes must move SMTP AUTH clients to modern authentication with OAuth or request exemptions. Administrators can use the SMTP AUTH Clients Submission report and self-service diagnostic to manage the transition.",
+      "keyChanges": [
+        {
+          "title": "Basic authentication shutdown begins for SMTP AUTH",
+          "detail": "Microsoft is reminding administrators that Exchange Online will disable Basic authentication for SMTP AUTH by default starting in late January 2027 and complete the change by mid-March. Affected mailboxes must switch to OAuth or obtain exemptions.",
+          "product": "Exchange Online",
+          "sourceId": "MC1603745"
+        }
+      ],
+      "generatedBy": "openai",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "xhigh",
+      "generatedAt": "2026-12-23T08:30:29.390Z",
+      "usage": {
+        "inputTokens": 836,
+        "outputTokens": 479,
+        "costUsd": 0.000742
+      }
     }
   },
   "months": {
@@ -905,65 +949,59 @@
       }
     },
     "2026-12": {
-      "headline": "EWS cross-tenant deadlines and Outlook’s new security default reshape 2027 planning",
-      "overview": "December puts two Exchange planning items on a firm timeline: EWS deprecation affects cross-tenant Free/Busy, MailTips, and Calendar Sharing, with Cross-Tenant Access Policy migration required by early December 2026, while Outlook on the web and new Outlook for Windows will default-block .msix and .msixbundle files from January 2027. Microsoft also extends classic Outlook support to at least 2035 and introduces a January side-by-side launch button. Guidance records Client Access Rules as retired and updates targeted migration and on-premises security procedures.",
-      "adminImpact": "Verify cross-tenant dependencies now; the EWS notice says migration to Microsoft 365 Cross-Tenant Access Policy was required by early December 2026 to preserve the affected features, while hybrid and on-premises scenarios are excluded. Before the January 2027 rollout, whitelist .msix and .msixbundle in OwaMailboxPolicy where those file types are required. Replace Client Access Rules with Microsoft Entra Conditional Access. For Outlook lifecycle planning, migration remains admin-controlled and no automatic switch is planned for March 2027.",
+      "headline": "SMTP AUTH Basic authentication will default off in late January 2027",
+      "overview": "Exchange Online’s clearest deadline is SMTP AUTH: Basic authentication will be disabled by default in late January 2027, with the change completing by mid-March. EWS deprecation places cross-tenant Free/Busy, MailTips, and Calendar Sharing behind Cross-Tenant Access Policy migration, while Outlook on the web and new Outlook for Windows will begin blocking MSIX packages by default. The period also records Client Access Rules as unsupported and extends classic Outlook support to at least 2035. Most other supplied changes were procedural or editorial documentation updates, with targeted exceptions such as revised migration and China security add-on guidance.",
+      "adminImpact": "Inventory SMTP AUTH clients and move affected mailboxes to OAuth or request exemptions, using the SMTP AUTH Clients Submission report and self-service diagnostic. Verify that affected cross-tenant features have migrated to Microsoft 365 Cross-Tenant Access Policy, and replace Client Access Rules with Microsoft Entra Conditional Access. Whitelist .msix or .msixbundle files only where existing workflows require them. Outlook migration remains admin-controlled, with no automatic switch planned for March 2027.",
       "keyChanges": [
         {
-          "title": "Cross-tenant Free/Busy and calendar services face the EWS cutoff",
+          "title": "SMTP AUTH Basic authentication defaults off in late January",
+          "detail": "Exchange Online will disable Basic authentication for SMTP AUTH by default starting in late January 2027, completing by mid-March. Affected mailboxes must switch clients to modern authentication with OAuth or request exemptions.",
+          "product": "Exchange Online",
+          "sourceId": "MC1603745"
+        },
+        {
+          "title": "Cross-tenant collaboration features require migration from EWS",
           "detail": "EWS deprecation starts October 1, 2026. Cross-tenant Free/Busy, MailTips, and Calendar Sharing require migration to Microsoft 365 Cross-Tenant Access Policy by early December 2026 to maintain those features; hybrid and on-premises scenarios are excluded.",
           "product": "Exchange Online",
           "sourceId": "MC1446796"
         },
         {
-          "title": "OwaMailboxPolicy will block MSIX packages by default",
-          "detail": "Starting January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations using those file types should whitelist them before rollout; no action is needed otherwise.",
+          "title": "MSIX packages will be blocked by default in Outlook clients",
+          "detail": "Starting in January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy. Organizations that use those file types should whitelist them before rollout; no action is needed otherwise.",
           "product": "Exchange Online",
           "sourceId": "MC1488841"
         },
         {
-          "title": "Classic Outlook support now runs at least through 2035",
-          "detail": "Support for classic Outlook for Windows is extended from 2029 to at least 2035. A new button will support running new Outlook alongside classic Outlook from January 2027, while migration remains admin-controlled and no automatic switch is planned for March 2027.",
-          "product": "Exchange Online",
-          "sourceId": "MC1594989"
-        },
-        {
           "title": "Client Access Rules are documented as retired and unsupported",
-          "detail": "Updated Exchange Online guidance states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs.",
+          "detail": "Updated Exchange guidance states that Client Access Rules were retired in September 2025 and are no longer supported. It identifies Microsoft Entra Conditional Access for current access-control needs.",
           "product": "Clients and mobile",
           "sourceId": "doc-2026-12-15-client-access-rules-in-exchange-online-13"
         },
         {
-          "title": "China add-on setup now specifies three mail-flow rules",
-          "detail": "Updated guidance for the built-in security add-on for on-premises mailboxes in China specifies three, instead of two, on-premises Exchange mail flow rules so cloud-identified spam reaches Junk Email folders. Connectivity test instructions were also updated.",
-          "product": "EOP",
-          "sourceId": "doc-2026-12-15-built-in-security-add-on-for-on-premises-mailboxes-in-china-06"
+          "title": "Classic Outlook support extends to at least 2035",
+          "detail": "Microsoft extended classic Outlook for Windows support from 2029 to at least 2035. A new button will allow new Outlook to run alongside classic Outlook starting in January 2027, while migration remains admin-controlled and no automatic switch is planned for March 2027.",
+          "product": "Exchange Online",
+          "sourceId": "MC1594989"
         }
       ],
       "generatedBy": "openai",
       "model": "gpt-5.6-luna",
       "reasoningEffort": "xhigh",
-      "generatedAt": "2026-12-19T02:29:23.200Z",
+      "generatedAt": "2026-12-23T08:30:29.390Z",
       "usage": {
-        "inputTokens": 6464,
-        "outputTokens": 4544,
-        "costUsd": 0.006746
+        "inputTokens": 6558,
+        "outputTokens": 3755,
+        "costUsd": 0.005818
       }
     }
   },
   "version": 3,
-  "generatedAt": "2026-12-19T02:29:23.200Z",
+  "generatedAt": "2026-12-23T08:30:29.390Z",
   "generator": {
     "model": "gpt-5.6-luna",
     "reasoningEffort": "xhigh"
   },
   "usageByDay": {
-    "2026-11-17": {
-      "inputTokens": 4776,
-      "outputTokens": 5040,
-      "requests": 3,
-      "costUsd": 0.007003
-    },
     "2026-11-21": {
       "inputTokens": 5508,
       "outputTokens": 4894,
@@ -1041,18 +1079,24 @@
       "outputTokens": 10991,
       "requests": 3,
       "costUsd": 0.015892
+    },
+    "2026-12-23": {
+      "inputTokens": 8428,
+      "outputTokens": 4636,
+      "requests": 3,
+      "costUsd": 0.007249
     }
   },
   "lastRun": {
-    "inputTokens": 13513,
-    "outputTokens": 10991,
+    "inputTokens": 8428,
+    "outputTokens": 4636,
     "requests": 3,
-    "costUsd": 0.015892
+    "costUsd": 0.007249
   },
   "totalUsage": {
-    "inputTokens": 224099,
-    "outputTokens": 193332,
-    "requests": 72,
-    "costUsd": 0.276817
+    "inputTokens": 232527,
+    "outputTokens": 197968,
+    "requests": 75,
+    "costUsd": 0.284066
   }
 }
